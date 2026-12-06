@@ -1,0 +1,2155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DC Gwadar" />
+  <meta name="theme-color" content="#064e3b" />
+  <title>Digital Office Management System — Office of the District Council Gwadar, Government of Balochistan</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & RESET (100% OFFLINE — ZERO EXTERNAL CDNs)
+       ========================================================================= */
+    :root {
+      --bg-app: #f3f4f6;
+      --bg-card: #ffffff;
+      --bg-muted: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --baloch-950: #022c1b;
+      --baloch-900: #064e3b;
+      --baloch-800: #046c4e;
+      --baloch-700: #047857;
+      --baloch-600: #059669;
+      --baloch-100: #d1fae5;
+      --baloch-50: #ecfdf5;
+      --gold-700: #b45309;
+      --gold-600: #d97706;
+      --gold-500: #f59e0b;
+      --gold-100: #fef3c7;
+      --red-700: #b91c1c;
+      --red-600: #dc2626;
+      --red-100: #fee2e2;
+      --red-50: #fef2f2;
+      --blue-700: #1d4ed8;
+      --blue-50: #eff6ff;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.18);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg-app); color: var(--text-main); font-size: 14px; line-height: 1.45; -webkit-tap-highlight-color: transparent; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: transparent; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .flex-col { display: flex; flex-direction: column; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-end { justify-content: flex-end; }
+    .gap-1 { gap: 4px; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .gap-4 { gap: 16px; }
+    .flex-wrap { flex-wrap: wrap; }
+    .w-full { width: 100%; }
+    .text-right { text-align: right; }
+    .text-center { text-align: center; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mt-4 { margin-top: 16px; }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-3 { margin-bottom: 12px; }
+    .mb-4 { margin-bottom: 16px; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+
+    /* =========================================================================
+       2. LOCK SCREEN (SYNCHRONOUS & BULLETPROOF)
+       ========================================================================= */
+    #lock-screen {
+      position: fixed; inset: 0; z-index: 1000;
+      background: linear-gradient(135deg, var(--baloch-950) 0%, var(--baloch-900) 55%, var(--baloch-800) 100%);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+      overflow-y: auto;
+    }
+    .lock-card {
+      width: 100%; max-width: 420px; background: #fff; border-radius: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .lock-header {
+      background: var(--baloch-900); color: #fff; padding: 24px 20px; text-align: center;
+      border-bottom: 3px solid var(--gold-500);
+    }
+    .lock-logo {
+      width: 80px; height: 80px; margin: 0 auto 12px; background: #fff; border-radius: 18px;
+      padding: 6px; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    }
+    .lock-body { padding: 22px 20px; display: flex; flex-direction: column; gap: 14px; }
+    .lock-error {
+      background: var(--red-50); border: 1px solid #fecaca; color: var(--red-700);
+      padding: 10px 12px; border-radius: 12px; font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .lock-hint {
+      background: var(--gold-100); border: 1px solid #fde68a; color: #78350f;
+      padding: 10px 12px; border-radius: 12px; font-size: 12px; text-align: center;
+    }
+
+    /* =========================================================================
+       3. APP LAYOUT (SIDEBAR + TOPBAR + MAIN)
+       ========================================================================= */
+    #app-shell { display: flex; height: 100vh; width: 100vw; overflow: hidden; }
+    #sidebar-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 40; display: none;
+    }
+    #sidebar-backdrop.open { display: block; }
+
+    #sidebar {
+      width: 272px; background: var(--baloch-900); color: #fff; display: flex; flex-direction: column;
+      flex-shrink: 0; z-index: 50; transition: transform 0.22s ease;
+      box-shadow: 4px 0 18px rgba(0, 0, 0, 0.12);
+    }
+    .sidebar-brand {
+      padding: 14px; padding-top: max(14px, env(safe-area-inset-top));
+      background: rgba(2, 44, 27, 0.65); border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .sidebar-logo {
+      width: 44px; height: 44px; border-radius: 12px; background: #fff; padding: 3px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    #sidebar-nav {
+      flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 10px 8px;
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .nav-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 12px; border-radius: 12px; color: #d1fae5; font-size: 13px; font-weight: 600;
+      transition: background 0.15s, color 0.15s; text-align: left;
+    }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+    .nav-btn.active { background: #fff; color: var(--baloch-900); font-weight: 800; box-shadow: var(--shadow-sm); }
+    .nav-btn .nav-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .nav-badge {
+      font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 99px;
+      background: rgba(255, 255, 255, 0.16); color: #fff; flex-shrink: 0;
+    }
+    .nav-btn.active .nav-badge { background: var(--baloch-100); color: var(--baloch-900); }
+    .nav-badge.danger { background: var(--red-600); color: #fff; }
+
+    .sidebar-footer {
+      padding: 10px; padding-bottom: max(12px, env(safe-area-inset-bottom));
+      border-top: 1px solid rgba(255, 255, 255, 0.12); background: rgba(2, 44, 27, 0.45);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+
+    .workspace { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+    #topbar {
+      background: #fff; border-bottom: 1px solid var(--border);
+      padding: 10px 14px; padding-top: max(10px, env(safe-area-inset-top));
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      position: sticky; top: 0; z-index: 30;
+    }
+    .menu-toggle {
+      display: none; padding: 8px; border-radius: 10px; background: var(--baloch-50);
+      color: var(--baloch-900); border: 1px solid var(--baloch-100);
+    }
+    .search-wrap { position: relative; flex: 1; max-width: 380px; }
+    .search-wrap input {
+      width: 100%; padding: 8px 12px 8px 34px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--bg-muted); font-size: 13px; outline: none;
+    }
+    .search-wrap input:focus { background: #fff; border-color: var(--baloch-600); }
+    .search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-light); pointer-events: none; }
+    #global-search-results {
+      position: absolute; left: 0; right: 0; top: calc(100% + 6px); background: #fff;
+      border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-lg);
+      max-height: 300px; overflow-y: auto; z-index: 60;
+    }
+
+    #main-content {
+      flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      padding: 16px; padding-bottom: max(24px, env(safe-area-inset-bottom));
+    }
+
+    /* =========================================================================
+       4. COMPONENTS: BUTTONS, CARDS, FORMS, TABLES, BADGES, MODALS
+       ========================================================================= */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700;
+      transition: opacity 0.15s, background 0.15s, transform 0.1s; white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--baloch-800); color: #fff; }
+    .btn-primary:hover { background: var(--baloch-900); }
+    .btn-gold { background: var(--gold-100); color: #78350f; border: 1px solid #fcd34d; }
+    .btn-gold:hover { background: #fde68a; }
+    .btn-outline { background: #fff; color: var(--text-main); border: 1px solid var(--border-strong); }
+    .btn-outline:hover { background: var(--bg-muted); }
+    .btn-danger { background: var(--red-600); color: #fff; }
+    .btn-danger:hover { background: var(--red-700); }
+    .btn-danger-soft { background: var(--red-50); color: var(--red-700); border: 1px solid #fecaca; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-xs { padding: 4px 8px; font-size: 11px; border-radius: 6px; }
+
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 16px; box-shadow: var(--shadow-sm);
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+    .kpi-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px;
+      border-left: 4px solid var(--baloch-700); box-shadow: var(--shadow-sm);
+    }
+    .kpi-card.gold { border-left-color: var(--gold-600); }
+    .kpi-card.red { border-left-color: var(--red-600); }
+    .kpi-card.blue { border-left-color: var(--blue-700); }
+    .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--text-light); letter-spacing: 0.4px; }
+    .kpi-val { font-size: 20px; font-weight: 800; color: var(--text-main); margin-top: 4px; }
+    .kpi-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .tab-btn {
+      padding: 8px 14px; border-radius: 10px; font-size: 12px; font-weight: 700;
+      background: #fff; color: var(--text-muted); border: 1px solid var(--border);
+    }
+    .tab-btn.active { background: var(--baloch-900); color: #fff; border-color: var(--baloch-900); }
+
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 14px;
+    }
+    .filter-input {
+      padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: 10px;
+      background: #fff; font-size: 13px; outline: none; min-width: 180px;
+    }
+    .filter-input:focus { border-color: var(--baloch-600); }
+
+    .table-wrap { width: 100%; overflow-x: auto; background: #fff; border: 1px solid var(--border); border-radius: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 640px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--baloch-50); color: var(--baloch-900); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f8fafc; }
+
+    .badge {
+      display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 99px;
+      font-size: 11px; font-weight: 700; white-space: nowrap;
+    }
+    .badge-green { background: var(--baloch-100); color: var(--baloch-900); }
+    .badge-gold { background: var(--gold-100); color: #92400e; }
+    .badge-red { background: var(--red-100); color: var(--red-700); }
+    .badge-blue { background: var(--blue-50); color: var(--blue-700); }
+    .badge-gray { background: #e2e8f0; color: #334155; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .form-field { display: flex; flex-direction: column; gap: 4px; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label { font-size: 12px; font-weight: 700; color: #334155; }
+    .form-field input, .form-field select, .form-field textarea {
+      width: 100%; padding: 9px 11px; border: 1px solid var(--border-strong); border-radius: 10px;
+      background: #fff; font-size: 13px; outline: none;
+    }
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--baloch-600); box-shadow: 0 0 0 3px var(--baloch-50); }
+    .pass-wrap { position: relative; }
+    .pass-wrap input { padding-right: 40px; }
+    .pass-toggle {
+      position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+      padding: 6px; border-radius: 8px; color: var(--text-light);
+    }
+
+    .file-drop {
+      border: 2px dashed var(--border-strong); border-radius: 12px; padding: 10px;
+      background: var(--bg-muted); text-align: center; cursor: pointer; display: block;
+      font-size: 12px; font-weight: 600; color: var(--text-muted);
+    }
+    .file-drop:hover { border-color: var(--baloch-600); color: var(--baloch-900); }
+    .file-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 8px;
+      background: var(--baloch-50); border: 1px solid var(--baloch-100); color: var(--baloch-900);
+      font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); z-index: 100;
+      display: none; align-items: center; justify-content: center; padding: 12px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: #fff; border-radius: 18px; width: 100%; max-width: 760px; max-height: 92vh;
+      display: flex; flex-direction: column; overflow: hidden; box-shadow: var(--shadow-lg);
+    }
+    .modal-box.lg { max-width: 920px; }
+    .modal-box.sm { max-width: 420px; }
+    .modal-head {
+      background: var(--baloch-900); color: #fff; padding: 14px 18px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .modal-body { padding: 16px 18px; overflow-y: auto; flex: 1; }
+    .modal-foot {
+      padding: 12px 18px; background: var(--bg-muted); border-top: 1px solid var(--border);
+      display: flex; justify-content: flex-end; gap: 8px;
+    }
+
+    /* Bell Dropdown */
+    .bell-wrap { position: relative; }
+    .bell-badge {
+      position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; padding: 0 4px;
+      border-radius: 99px; background: var(--red-600); color: #fff; font-size: 10px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+    #bell-dropdown {
+      position: absolute; right: 0; top: calc(100% + 8px); width: 300px; max-width: 88vw;
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      box-shadow: var(--shadow-lg); z-index: 70; overflow: hidden;
+    }
+
+    /* Toast */
+    #toast-container {
+      position: fixed; bottom: 16px; right: 16px; z-index: 2000;
+      display: flex; flex-direction: column; gap: 8px; max-width: 340px;
+    }
+    .toast {
+      padding: 10px 14px; border-radius: 12px; color: #fff; font-size: 13px; font-weight: 700;
+      box-shadow: var(--shadow-md); background: var(--baloch-900);
+    }
+    .toast.error { background: var(--red-600); }
+    .toast.info { background: #1e293b; }
+
+    /* Responsive Mobile Drawer */
+    @media (max-width: 960px) {
+      #sidebar { position: fixed; inset: 0 auto 0 0; transform: translateX(-100%); }
+      #sidebar.open { transform: translateX(0); }
+      .menu-toggle { display: inline-flex; }
+      .hide-sm { display: none !important; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Official Government Print Engine */
+    #print-area { display: none; background: #fff; color: #000; }
+    @media print {
+      @page { size: A4 portrait; margin: 12mm; }
+      body { background: #fff !important; color: #000 !important; }
+      #lock-screen, #app-shell, .modal-overlay, #toast-container { display: none !important; }
+      #print-area { display: block !important; width: 100% !important; }
+      #print-area table { width: 100%; border-collapse: collapse; font-size: 10px; min-width: 0; margin-bottom: 12px; }
+      #print-area th, #print-area td { border: 1px solid #94a3b8; padding: 5px 6px; text-align: left; }
+      #print-area th { background: #ecfdf5 !important; color: #064e3b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .print-avoid { break-inside: avoid; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. SYNCHRONOUS LOCK SCREEN ==================== -->
+  <div id="lock-screen">
+    <div class="lock-card">
+      <div class="lock-header">
+        <div id="lock-logo-slot" class="lock-logo"></div>
+        <div style="font-size:11px;font-weight:800;letter-spacing:1.2px;color:#fbbf24;text-transform:uppercase;">Government of Balochistan</div>
+        <h1 style="font-size:18px;font-weight:800;margin-top:4px;">Office of the District Council Gwadar</h1>
+        <p style="font-size:12px;color:#d1fae5;margin-top:2px;">Digital Office Management System (Offline-First)</p>
+      </div>
+      <form id="login-form" class="lock-body" onsubmit="event.preventDefault(); window.handleLogin();">
+        <div id="login-error" class="lock-error hidden">
+          <span>&#9888;</span>
+          <span id="login-error-text">Invalid username or password. Please try again.</span>
+        </div>
+        <div class="form-field">
+          <label for="login-username">Username</label>
+          <input id="login-username" type="text" value="admin" autocomplete="username" placeholder="Enter username" />
+        </div>
+        <div class="form-field">
+          <label for="login-password">Security Password</label>
+          <div class="pass-wrap">
+            <input id="login-password" type="password" autocomplete="current-password" placeholder="Enter password (DCG@2026)" />
+            <button type="button" class="pass-toggle" onclick="window.toggleLoginPassword()" title="Show / Hide Password" aria-label="Show or Hide Password">
+              <span id="pass-eye-icon"></span>
+            </button>
+          </div>
+        </div>
+        <button type="button" onclick="window.handleLogin()" class="btn btn-primary w-full" style="padding:11px 16px;font-size:14px;">
+          Unlock System
+        </button>
+        <div class="lock-hint">
+          <b>Demo Credentials:</b> Username: <b>admin</b> &nbsp;|&nbsp; Password: <b>DCG@2026</b>
+        </div>
+        <div class="text-center">
+          <button type="button" onclick="window.resetDefaultLogin()" style="font-size:12px;color:#64748b;text-decoration:underline;">
+            Reset to Default Login (if storage corrupted)
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 2. MAIN APPLICATION SHELL ==================== -->
+  <div id="app-shell" class="hidden">
+    <div id="sidebar-backdrop" onclick="window.toggleSidebar(false)"></div>
+
+    <!-- LEFT SIDEBAR -->
+    <aside id="sidebar">
+      <div class="sidebar-brand">
+        <div id="sidebar-logo-slot" class="sidebar-logo"></div>
+        <div style="min-width:0;flex:1;">
+          <div style="font-size:10px;font-weight:800;color:#fbbf24;text-transform:uppercase;">Govt. of Balochistan</div>
+          <div class="truncate" style="font-size:13px;font-weight:800;">District Council Gwadar</div>
+          <div class="truncate" style="font-size:11px;color:#a7f3d0;">Digital Office System</div>
+        </div>
+        <button type="button" class="menu-toggle" onclick="window.toggleSidebar(false)" style="background:rgba(255,255,255,0.12);color:#fff;border:none;">&#10005;</button>
+      </div>
+
+      <nav id="sidebar-nav"></nav>
+
+      <div class="sidebar-footer">
+        <button type="button" onclick="window.openSettingsModal()" class="btn btn-gold w-full btn-sm">Settings, Security &amp; Gmail</button>
+        <button type="button" onclick="window.lockSystem()" class="btn btn-danger-soft w-full btn-sm">Lock System</button>
+      </div>
+    </aside>
+
+    <!-- WORKSPACE -->
+    <div class="workspace">
+      <header id="topbar">
+        <div class="flex items-center gap-2" style="min-width:0;">
+          <button type="button" class="menu-toggle" onclick="window.toggleSidebar(true)" aria-label="Open Menu">&#9776;</button>
+          <div style="min-width:0;">
+            <div id="topbar-title" class="truncate font-extrabold" style="font-size:15px;color:var(--baloch-900);">Dashboard Overview</div>
+            <div id="topbar-date" class="truncate" style="font-size:11px;color:var(--text-light);"></div>
+          </div>
+        </div>
+
+        <div class="search-wrap hide-sm">
+          <span class="search-icon">&#128269;</span>
+          <input id="global-search" type="text" placeholder="Search letters, staff, shops, schemes, NOCs..." oninput="window.handleGlobalSearch(this.value)" />
+          <div id="global-search-results" class="hidden"></div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <div class="bell-wrap">
+            <button type="button" class="btn btn-outline btn-sm" onclick="window.toggleBellDropdown()" title="Reminders">
+              &#128276;
+              <span id="bell-badge" class="bell-badge hidden">0</span>
+            </button>
+            <div id="bell-dropdown" class="hidden">
+              <div style="background:var(--baloch-900);color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:12px;font-weight:800;">Reminders &amp; Alerts</span>
+                <button type="button" onclick="window.toggleBellDropdown(); window.navigateTo('reminders');" style="font-size:11px;color:#fbbf24;font-weight:700;">View All</button>
+              </div>
+              <div id="bell-list" style="max-height:240px;overflow-y:auto;"></div>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-gold btn-sm" onclick="window.triggerGmailBackup()" title="Backup to hamidhassan203@gmail.com">
+            <span>&#9993;</span><span class="hide-sm">Gmail Backup</span>
+          </button>
+
+          <button type="button" class="btn btn-outline btn-sm" onclick="window.printCurrentView()" title="Print Register">
+            <span>&#128424;</span><span class="hide-sm">Print</span>
+          </button>
+
+          <button type="button" class="btn btn-danger-soft btn-sm hide-sm" onclick="window.lockSystem()">Lock</button>
+        </div>
+      </header>
+
+      <main id="main-content"></main>
+    </div>
+  </div>
+
+  <!-- ==================== 3. ADD / EDIT RECORD MODAL ==================== -->
+  <div id="record-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="record-modal-title" style="font-size:15px;font-weight:800;">Add Record</h3>
+        <button type="button" onclick="window.closeRecordModal()" style="color:#fff;font-size:18px;padding:2px 6px;">&#10005;</button>
+      </div>
+      <form id="record-form" class="modal-body" onsubmit="event.preventDefault(); window.saveRecordForm();">
+        <div id="record-form-fields" class="form-grid"></div>
+      </form>
+      <div id="record-modal-foot" class="modal-foot">
+        <button type="button" class="btn btn-outline" onclick="window.closeRecordModal()">Cancel</button>
+        <button type="button" class="btn btn-primary" onclick="window.saveRecordForm()">Save Record</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. LEDGER / SUB-RECORD MODAL (SHOPS & SCHEMES) ==================== -->
+  <div id="ledger-modal" class="modal-overlay">
+    <div class="modal-box lg">
+      <div class="modal-head">
+        <div>
+          <h3 id="ledger-modal-title" style="font-size:15px;font-weight:800;">Ledger</h3>
+          <div id="ledger-modal-sub" style="font-size:11px;color:#d1fae5;"></div>
+        </div>
+        <button type="button" onclick="window.closeLedgerModal()" style="color:#fff;font-size:18px;padding:2px 6px;">&#10005;</button>
+      </div>
+      <div id="ledger-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. DOCUMENT / IMAGE PREVIEW MODAL ==================== -->
+  <div id="preview-modal" class="modal-overlay">
+    <div class="modal-box lg">
+      <div class="modal-head">
+        <span id="preview-filename" class="truncate" style="font-size:14px;font-weight:700;">Document Preview</span>
+        <div class="flex items-center gap-2">
+          <a id="preview-download" href="#" download class="btn btn-gold btn-xs">Download</a>
+          <button type="button" class="btn btn-outline btn-xs" onclick="window.printSinglePreview()">Print</button>
+          <button type="button" onclick="window.closePreviewModal()" style="color:#fff;font-size:18px;padding:2px 6px;">&#10005;</button>
+        </div>
+      </div>
+      <div id="preview-body" class="modal-body" style="background:#f1f5f9;display:flex;align-items:center;justify-content:center;min-height:55vh;"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 6. CONFIRM MODAL ==================== -->
+  <div id="confirm-modal" class="modal-overlay">
+    <div class="modal-box sm">
+      <div class="modal-head" style="background:var(--red-700);">
+        <h3 id="confirm-title" style="font-size:15px;font-weight:800;">Confirm Action</h3>
+        <button type="button" onclick="window.closeConfirm()" style="color:#fff;font-size:18px;">&#10005;</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-message" style="font-size:13px;color:#334155;"></p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-outline btn-sm" onclick="window.closeConfirm()">Cancel</button>
+        <button type="button" id="confirm-ok-btn" class="btn btn-danger btn-sm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 7. TOASTS & PRINT AREA ==================== -->
+  <div id="toast-container"></div>
+  <div id="print-area"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =======================================================================
+         1. OFFICIAL BALOCHISTAN EMBLEM & INLINE SVG ICONS
+         ======================================================================= */
+      const BALOCHISTAN_SVG = `
+        <svg viewBox="0 0 220 210" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+          <path d="M 28 118 A 82 82 0 1 1 192 118 L 166 94 L 142 132 L 110 88 L 78 132 L 54 94 Z" fill="#064e3b"/>
+          <g transform="translate(110, 32)">
+            <path d="M 4 -14 A 15 15 0 1 1 -10 10 A 12 12 0 1 0 4 -14 Z" fill="#ffffff"/>
+            <polygon points="-7,-9 -5,-4 0,-4 -4,-1 -2,4 -7,1 -12,4 -10,-1 -14,-4 -9,-4" fill="#ffffff" transform="scale(0.85) translate(-3, -2)"/>
+          </g>
+          <g fill="#ffffff" transform="translate(54, 54) scale(0.46)">
+            <path d="M12,18 C14,14 20,13 24,16 L26,26 C30,28 34,20 42,14 C50,8 60,10 66,18 C72,26 78,28 84,32 L82,50 L78,52 L80,82 L73,82 L70,54 L64,54 L62,82 L55,82 L55,54 L36,54 L34,82 L27,82 L26,50 L20,44 L18,24 L8,22 Z"/>
+          </g>
+          <g fill="#ffffff" transform="translate(114, 54) scale(0.46)">
+            <path d="M12,18 C14,14 20,13 24,16 L26,26 C30,28 34,20 42,14 C50,8 60,10 66,18 C72,26 78,28 84,32 L82,50 L78,52 L80,82 L73,82 L70,54 L64,54 L62,82 L55,82 L55,54 L36,54 L34,82 L27,82 L26,50 L20,44 L18,24 L8,22 Z"/>
+          </g>
+          <path d="M 16 146 Q 110 186 204 146 L 210 172 Q 110 212 10 172 Z" fill="#ffffff" stroke="#064e3b" stroke-width="3.5"/>
+          <text x="110" y="176" text-anchor="middle" fill="#064e3b" font-size="17" font-weight="800">GOVT. OF BALOCHISTAN</text>
+        </svg>`;
+
+      const EYE_OPEN_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+      const EYE_OFF_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+
+      /* =======================================================================
+         2. SAFE STORAGE WRAPPER (localStorage + In-Memory Fallback — ZERO CRASH)
+         ======================================================================= */
+      const MEM_DB = { records: [], files: {}, settings: {} };
+      const STORAGE_PREFIX = 'DCG_GWADAR_V5_';
+
+      function safeRead(key, fallback) {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_PREFIX + key);
+          if (raw !== null) return JSON.parse(raw);
+        } catch (e) {}
+        return MEM_DB[key] !== undefined ? MEM_DB[key] : fallback;
+      }
+
+      function safeWrite(key, value) {
+        MEM_DB[key] = value;
+        try {
+          window.localStorage.setItem(STORAGE_PREFIX + key, JSON.stringify(value));
+        } catch (e) {
+          // If localStorage quota is full or restricted in Android WebView, data stays safely in MEM_DB
+        }
+      }
+
+      /* =======================================================================
+         3. MODULES & APPLICATION STATE
+         ======================================================================= */
+      const MODULES = [
+        { id: 'dashboard', label: 'Dashboard Overview', icon: '&#9638;' },
+        { id: 'reminders', label: 'Reminders & Alerts', icon: '&#128276;' },
+        { id: 'incoming', label: 'Incoming Letters (Dak)', icon: '&#128229;' },
+        { id: 'outgoing', label: 'Outgoing Letters', icon: '&#128228;' },
+        { id: 'assets', label: 'Movable & Immovable', icon: '&#127970;' },
+        { id: 'establishment', label: 'Establishment Branch', icon: '&#128101;' },
+        { id: 'pensioners', label: 'Pensioners Record', icon: '&#127894;' },
+        { id: 'payroll', label: 'Salary & Payroll', icon: '&#128181;' },
+        { id: 'budget', label: 'Budget, Receipts & Exp.', icon: '&#128202;' },
+        { id: 'audit', label: 'Audit Paras', icon: '&#128737;' },
+        { id: 'schemes', label: 'Development Schemes', icon: '&#128679;' },
+        { id: 'shops', label: 'Shops & Quarters', icon: '&#127978;' },
+        { id: 'noc', label: 'NOC Register', icon: '&#128220;' },
+        { id: 'notifications', label: 'Govt. Notifications', icon: '&#128240;' }
+      ];
+
+      const RECEIPT_HEADS = ['Salary', 'Non-Salary', 'Development', 'Pension', 'Rent, Tax & Others', '2% Property Tax'];
+      const EXP_HEADS = ['Monthly Salary', 'Non-Salary', 'Development', 'Pensioners', 'Others'];
+
+      const state = {
+        activeModule: 'dashboard',
+        records: [],
+        files: {},
+        settings: {
+          username: 'admin',
+          password: 'DCG@2026',
+          autoLockMinutes: 0,
+          gmailEmail: 'hamidhassan203@gmail.com',
+          webhookUrl: '',
+          lastBackupAt: null,
+          customLogo: null
+        },
+        subTabs: {
+          establishment: 'posts',
+          payroll: 'permanent',
+          budget: 'summary',
+          assets: 'all',
+          shops: 'all'
+        },
+        filterText: '',
+        editing: null,
+        tempFiles: {},
+        activeShopId: null,
+        shopTab: 'receipts',
+        activeSchemeId: null,
+        previewFile: null,
+        isLocked: true
+      };
+      let autoLockTimer = null;
+
+      /* =======================================================================
+         4. STARTER SAMPLE DATA
+         ======================================================================= */
+      function getStarterRecords() {
+        const today = new Date().toISOString().slice(0, 10);
+        const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+        return [
+          { id: 'rem-1', module: 'reminders', title: 'Submit Q2 Development Grant Utilization Report', dueDate: today, priority: 'High', status: 'Pending', notes: 'Send to Secretary LG&RDD Quetta' },
+          { id: 'rem-2', module: 'reminders', title: 'Issue Rent Recovery Notice — Shop SHP-MB-09', dueDate: yesterday, priority: 'High', status: 'Pending', notes: 'Arrears pending' },
+          { id: 'inc-1', module: 'incoming', letterNo: 'DCG-DAK-2026-101', date: '2026-12-01', party: 'Secretary LG&RDD, Quetta', subject: 'Release of 2nd Quarter Development & Salary Grant FY 2026-27', status: 'In Progress', files: [] },
+          { id: 'out-1', module: 'outgoing', letterNo: 'DCG-DSP-2026-412', date: '2026-12-04', party: 'Secretary LG&RDD, Balochistan', subject: 'Monthly Expenditure & Revenue Statement (Nov 2026)', status: 'Dispatched', files: [] },
+          { id: 'ast-1', module: 'assets', category: 'Immovable', assetNo: 'IMM-GWD-001', name: 'District Council Main Office Complex', location: 'Marine Drive Road, Gwadar', value: 85000000, condition: 'Good', files: [] },
+          { id: 'ast-2', module: 'assets', category: 'Movable', assetNo: 'MOV-GWD-014', name: 'Toyota Hilux Vigo 4x4 (BG-4421)', location: 'Chief Officer Pool', value: 9500000, condition: 'Good', files: [] },
+          { id: 'est-p1', module: 'est_posts', postName: 'Chief Officer', bps: '18', sanctioned: 1, filled: 1 },
+          { id: 'est-p2', module: 'est_posts', postName: 'Accounts Officer', bps: '17', sanctioned: 2, filled: 1 },
+          { id: 'est-p3', module: 'est_posts', postName: 'Junior Clerk', bps: '11', sanctioned: 12, filled: 10 },
+          { id: 'est-e1', module: 'est_employees', empName: 'Abdul Rauf Dashti', fatherName: 'Muhammad Ibrahim', cnic: '52201-7788992-3', designation: 'Accounts Officer', bps: '17', joinDate: '2015-04-12', appFiles: [], promoFiles: [], upgFiles: [], otherFiles: [] },
+          { id: 'est-c1', module: 'est_charge', empName: 'Abdul Rauf Dashti', cadre: 'Gazetted', action: 'Assumption', orderNo: 'SO(LG)14-88/2026', date: '2026-07-01', designation: 'Accounts Officer (BPS-17)', files: [] },
+          { id: 'pen-1', module: 'pensioners', name: 'Haji Muhammad Bakhsh', ppoNo: 'PPO-GWD-2023-041', cnic: '52201-3344551-1', retireDate: '2023-06-30', monthlyPension: 42500, retireFiles: [], otherFiles: [] },
+          { id: 'pay-1', module: 'pay_permanent', month: '2026-12', name: 'Abdul Rauf Dashti', designation: 'Accounts Officer', bps: '17', basicPay: 88000, allowances: 44000, deductions: 8500 },
+          { id: 'pay-2', module: 'pay_dailywager', month: '2026-12', name: 'Karim Bakhsh', designation: 'Sanitary Worker', days: 30, dailyRate: 1250, deductions: 0 },
+          { id: 'pay-3', module: 'pay_pensioner', month: '2026-12', name: 'Haji Muhammad Bakhsh', ppoNo: 'PPO-GWD-2023-041', basicPay: 32000, allowances: 10500, deductions: 0 },
+          { id: 'pay-4', module: 'pay_increments', notifNo: 'FD/BUD/2026-27/09', date: '2026-07-01', title: 'Annual Increment & 15% Ad-hoc Relief Allowance FY 2026-27', type: 'Annual Budget Notification', files: [] },
+          { id: 'rec-1', module: 'budget_receipts', date: '2026-07-15', head: 'Salary', orderNo: 'FD/LG/Q1-SAL', amount: 28500000, remarks: 'Salary Grant Release', files: [] },
+          { id: 'rec-2', module: 'budget_receipts', date: '2026-08-05', head: 'Development', orderNo: 'FD/LG/Q1-DEV', amount: 25000000, remarks: 'ADP Development Grant', files: [] },
+          { id: 'rec-3', module: 'budget_receipts', date: '2026-10-12', head: '2% Property Tax', orderNo: 'REV/GWD/PT-09', amount: 4200000, remarks: '2% Property Tax Share', files: [] },
+          { id: 'exp-1', module: 'budget_exp', date: '2026-11-30', head: 'Monthly Salary', voucherNo: 'VCH-2026-301', amount: 14200000, remarks: 'Staff Salaries Paid' },
+          { id: 'exp-2', module: 'budget_exp', date: '2026-11-20', head: 'Development', voucherNo: 'VCH-2026-288', amount: 12500000, remarks: 'Running Bills Paid' },
+          { id: 'aud-1', module: 'audit', year: '2025-26', paraNo: 'Para-12', subject: 'Recovery of Commercial Shop Rent Arrears', status: 'Pending', reply: 'Final notices issued to defaulters.', files: [] },
+          {
+            id: 'sch-1', module: 'schemes', name: 'Solarization of Middle School Pishkan', approvedCost: 8500000, contractor: 'M/s Gwadar Solar Tech', status: 'Ongoing',
+            evidenceFiles: [], docFiles: [],
+            bills: [
+              { id: 'b-1', billNo: '1st Running Bill', date: '2026-09-15', gross: 3200000, secPct: 10, secDed: 320000, incomeTax: 224000, bst: 128000, gst: 57600, netPaid: 2470400, files: [] },
+              { id: 'b-2', billNo: '2nd Running Bill', date: '2026-11-10', gross: 2800000, secPct: 10, secDed: 280000, incomeTax: 196000, bst: 112000, gst: 50400, netPaid: 2161600, files: [] }
+            ]
+          },
+          {
+            id: 'shp-1', module: 'shops', propType: 'Shop', propNo: 'SHP-MB-01', tenant: 'Haji Abdullah', phone: '0321-8899001', monthlyRent: 18000, openingArrears: 0,
+            allotmentFiles: [], cancelFiles: [],
+            receipts: [
+              { id: 'r-1', month: '2026-11', due: 18000, submitted: 18000, challanNo: 'NBP-891', date: '2026-11-05', files: [] },
+              { id: 'r-2', month: '2026-12', due: 18000, submitted: 18000, challanNo: 'NBP-945', date: '2026-12-03', files: [] }
+            ],
+            notices: []
+          },
+          {
+            id: 'shp-2', module: 'shops', propType: 'Shop', propNo: 'SHP-MB-09', tenant: 'Muhammad Ashraf', phone: '0333-4455667', monthlyRent: 15000, openingArrears: 15000,
+            allotmentFiles: [], cancelFiles: [],
+            receipts: [
+              { id: 'r-3', month: '2026-11', due: 15000, submitted: 5000, challanNo: 'NBP-902', date: '2026-11-18', files: [] }
+            ],
+            notices: [
+              { id: 'n-1', noticeNo: 'DCG/NTC-2026/44', date: '2026-11-25', reason: 'Rent Default — Final Warning', files: [] }
+            ]
+          },
+          { id: 'noc-1', module: 'noc', nocNo: 'DCG/NOC/2026/088', issuedTo: 'M/s Coastal Logistics', purpose: 'Commercial Warehouse Operations', date: '2026-11-18', files: [] },
+          { id: 'not-1', module: 'notifications', notifNo: 'SO(LG)ESTT-99/2026', department: 'LG&RDD, Balochistan', date: '2026-10-18', subject: 'Digital Office Record Keeping Directive', files: [] }
+        ];
+      }
+
+      /* =======================================================================
+         5. UTILITIES & CALCULATORS
+         ======================================================================= */
+      function esc(s) {
+        return String(s === undefined || s === null ? '' : s)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function num(v) { return Number(v) || 0; }
+      function fmtPKR(v) { return 'PKR ' + Math.round(num(v)).toLocaleString('en-PK'); }
+
+      function showToast(msg, type) {
+        const box = document.getElementById('toast-container');
+        if (!box) return;
+        const el = document.createElement('div');
+        el.className = 'toast ' + (type || '');
+        el.textContent = msg;
+        box.appendChild(el);
+        setTimeout(() => { el.remove(); }, 3200);
+      }
+
+      function getLogoHTML() {
+        if (state.settings.customLogo) {
+          return `<img src="${state.settings.customLogo}" alt="Balochistan Logo" style="width:100%;height:100%;object-fit:contain;" />`;
+        }
+        return BALOCHISTAN_SVG;
+      }
+
+      function renderLogos() {
+        const html = getLogoHTML();
+        const s1 = document.getElementById('lock-logo-slot');
+        const s2 = document.getElementById('sidebar-logo-slot');
+        if (s1) s1.innerHTML = html;
+        if (s2) s2.innerHTML = html;
+      }
+
+      function saveAllState() {
+        safeWrite('records', state.records);
+        safeWrite('files', state.files);
+        safeWrite('settings', state.settings);
+      }
+
+      function computeShop(shop) {
+        const opening = num(shop.openingArrears);
+        const receipts = shop.receipts || [];
+        let dueSum = opening;
+        let subSum = 0;
+        receipts.forEach(r => { dueSum += num(r.due); subSum += num(r.submitted); });
+        return { opening, totalDue: dueSum, totalSubmitted: subSum, liability: dueSum - subSum };
+      }
+
+      function computeScheme(sch) {
+        const cost = num(sch.approvedCost);
+        const bills = sch.bills || [];
+        let totalGross = 0, totalSec = 0, totalTax = 0, totalNet = 0;
+        bills.forEach(b => {
+          totalGross += num(b.gross);
+          totalSec += num(b.secDed);
+          totalTax += num(b.incomeTax) + num(b.bst) + num(b.gst);
+          totalNet += num(b.netPaid);
+        });
+        const remaining = cost - totalGross;
+        const secPct = totalGross > 0 ? ((totalSec / totalGross) * 100).toFixed(1) : '0.0';
+        return { cost, totalGross, remaining, totalSec, secPct, totalTax, totalNet };
+      }
+
+      function computeBudget() {
+        const recs = state.records.filter(r => r.module === 'budget_receipts');
+        const exps = state.records.filter(r => r.module === 'budget_exp');
+        const recByHead = {}; RECEIPT_HEADS.forEach(h => recByHead[h] = 0);
+        const expByHead = {}; EXP_HEADS.forEach(h => expByHead[h] = 0);
+        let totalRec = 0, totalExp = 0;
+        recs.forEach(r => { const a = num(r.amount); totalRec += a; recByHead[r.head] = (recByHead[r.head] || 0) + a; });
+        exps.forEach(e => { const a = num(e.amount); totalExp += a; expByHead[e.head] = (expByHead[e.head] || 0) + a; });
+        return { recByHead, expByHead, totalRec, totalExp, netBalance: totalRec - totalExp };
+      }
+
+      function getDueReminders() {
+        const today = new Date().toISOString().slice(0, 10);
+        return state.records.filter(r => r.module === 'reminders' && r.status !== 'Completed' && r.dueDate && r.dueDate <= today);
+      }
+
+      /* =======================================================================
+         6. BULLETPROOF SYNCHRONOUS LOGIN & AUTO-LOCK
+         ======================================================================= */
+      window.toggleLoginPassword = function () {
+        const inp = document.getElementById('login-password');
+        const icon = document.getElementById('pass-eye-icon');
+        if (!inp) return;
+        const show = inp.type === 'password';
+        inp.type = show ? 'text' : 'password';
+        if (icon) icon.innerHTML = show ? EYE_OFF_SVG : EYE_OPEN_SVG;
+      };
+
+      window.resetDefaultLogin = function () {
+        try {
+          state.settings.username = 'admin';
+          state.settings.password = 'DCG@2026';
+          safeWrite('settings', state.settings);
+          document.getElementById('login-username').value = 'admin';
+          document.getElementById('login-password').value = 'DCG@2026';
+          document.getElementById('login-error').classList.add('hidden');
+          showToast('Login reset to admin / DCG@2026');
+        } catch (e) {}
+      };
+
+      window.handleLogin = function () {
+        try {
+          const uInput = (document.getElementById('login-username').value || '').trim().toLowerCase();
+          const pInput = (document.getElementById('login-password').value || '').trim();
+          const expectedU = (state.settings.username || 'admin').trim().toLowerCase();
+          const expectedP = (state.settings.password || 'DCG@2026').trim();
+          const errEl = document.getElementById('login-error');
+
+          if (uInput === expectedU && pInput === expectedP) {
+            state.isLocked = false;
+            errEl.classList.add('hidden');
+            document.getElementById('login-password').value = '';
+            document.getElementById('lock-screen').classList.add('hidden');
+            document.getElementById('app-shell').classList.remove('hidden');
+            resetAutoLock();
+            renderSidebar();
+            updateBell();
+            renderActiveModule();
+            showToast('Welcome to District Council Gwadar DOMS');
+          } else {
+            document.getElementById('login-error-text').textContent = 'Invalid username or password. Default: admin / DCG@2026';
+            errEl.classList.remove('hidden');
+          }
+        } catch (err) {
+          const errEl = document.getElementById('login-error');
+          if (errEl) {
+            document.getElementById('login-error-text').textContent = 'Login error: ' + err.message;
+            errEl.classList.remove('hidden');
+          }
+        }
+      };
+
+      window.lockSystem = function () {
+        state.isLocked = true;
+        if (autoLockTimer) clearTimeout(autoLockTimer);
+        window.toggleSidebar(false);
+        document.getElementById('app-shell').classList.add('hidden');
+        document.getElementById('lock-screen').classList.remove('hidden');
+        document.getElementById('login-password').value = '';
+        document.getElementById('login-error').classList.add('hidden');
+      };
+
+      function resetAutoLock() {
+        if (autoLockTimer) clearTimeout(autoLockTimer);
+        const mins = num(state.settings.autoLockMinutes);
+        if (!state.isLocked && mins > 0) {
+          autoLockTimer = setTimeout(() => {
+            window.lockSystem();
+            showToast('Auto-locked due to inactivity', 'info');
+          }, mins * 60000);
+        }
+      }
+
+      /* =======================================================================
+         7. NAVIGATION, SIDEBAR, BELL & GLOBAL SEARCH
+         ======================================================================= */
+      window.toggleSidebar = function (open) {
+        const sb = document.getElementById('sidebar');
+        const bd = document.getElementById('sidebar-backdrop');
+        if (!sb || !bd) return;
+        sb.classList.toggle('open', open);
+        bd.classList.toggle('open', open);
+      };
+
+      window.navigateTo = function (modId) {
+        state.activeModule = modId;
+        state.filterText = '';
+        window.toggleSidebar(false);
+        renderSidebar();
+        renderActiveModule();
+      };
+
+      function getModuleCount(id) {
+        if (id === 'establishment') return state.records.filter(r => r.module.startsWith('est_')).length;
+        if (id === 'payroll') return state.records.filter(r => r.module.startsWith('pay_')).length;
+        if (id === 'budget') return state.records.filter(r => r.module.startsWith('budget_')).length;
+        return state.records.filter(r => r.module === id).length;
+      }
+
+      function renderSidebar() {
+        const nav = document.getElementById('sidebar-nav');
+        if (!nav) return;
+        const dueCount = getDueReminders().length;
+        nav.innerHTML = MODULES.map(m => {
+          const active = state.activeModule === m.id ? 'active' : '';
+          const cnt = m.id === 'dashboard' ? '' : `<span class="nav-badge ${m.id === 'reminders' && dueCount > 0 ? 'danger' : ''}">${m.id === 'reminders' ? dueCount : getModuleCount(m.id)}</span>`;
+          return `<button type="button" class="nav-btn ${active}" onclick="window.navigateTo('${m.id}')">
+            <span class="nav-left"><span>${m.icon}</span><span class="truncate">${m.label}</span></span>${cnt}
+          </button>`;
+        }).join('');
+      }
+
+      function updateBell() {
+        const due = getDueReminders();
+        const badge = document.getElementById('bell-badge');
+        const list = document.getElementById('bell-list');
+        if (badge) {
+          badge.textContent = due.length;
+          badge.classList.toggle('hidden', due.length === 0);
+        }
+        if (list) {
+          list.innerHTML = due.length === 0
+            ? '<div style="padding:14px;text-align:center;font-size:12px;color:#64748b;">No overdue or due-today reminders.</div>'
+            : due.map(r => `<div style="padding:10px 12px;border-bottom:1px solid #f1f5f9;">
+                <div style="font-size:12px;font-weight:700;color:#0f172a;">${esc(r.title)}</div>
+                <div style="font-size:11px;color:#dc2626;font-weight:700;">Due: ${esc(r.dueDate)} (${esc(r.priority)})</div>
+              </div>`).join('');
+        }
+      }
+
+      window.toggleBellDropdown = function () {
+        const dd = document.getElementById('bell-dropdown');
+        if (dd) dd.classList.toggle('hidden');
+      };
+
+      window.handleGlobalSearch = function (q) {
+        const box = document.getElementById('global-search-results');
+        const term = (q || '').trim().toLowerCase();
+        if (!term) { box.classList.add('hidden'); return; }
+        const hits = state.records.filter(r => JSON.stringify(r).toLowerCase().includes(term)).slice(0, 8);
+        box.innerHTML = hits.length === 0
+          ? '<div style="padding:12px;font-size:12px;color:#64748b;">No matching records found.</div>'
+          : hits.map(r => {
+              const target = r.module.startsWith('est_') ? 'establishment' : r.module.startsWith('pay_') ? 'payroll' : r.module.startsWith('budget_') ? 'budget' : r.module;
+              const label = r.subject || r.name || r.empName || r.tenant || r.title || r.postName || r.nocNo || r.paraNo || r.head || r.id;
+              return `<div onclick="document.getElementById('global-search-results').classList.add('hidden'); window.navigateTo('${target}');" style="padding:10px 12px;border-bottom:1px solid #f1f5f9;cursor:pointer;">
+                <div style="font-size:12px;font-weight:700;">${esc(label)}</div>
+                <div style="font-size:11px;color:#64748b;text-transform:uppercase;">${esc(r.module)}</div>
+              </div>`;
+            }).join('');
+        box.classList.remove('hidden');
+      };
+
+      /* =======================================================================
+         8. FILE ATTACHMENT CHIPS & PREVIEW MODAL
+         ======================================================================= */
+      function renderFileChips(fileList) {
+        const arr = fileList || [];
+        if (!arr.length) return '<span style="font-size:11px;color:#94a3b8;">None</span>';
+        return '<div class="flex flex-wrap gap-1">' + arr.map(f =>
+          `<button type="button" class="file-chip" onclick="window.openPreview('${esc(f.id)}')">&#128206; ${esc(f.name.slice(0, 18))}</button>`
+        ).join('') + '</div>';
+      }
+
+      window.openPreview = function (fileId) {
+        const f = state.files[fileId];
+        if (!f) { showToast('File not found in storage', 'error'); return; }
+        state.previewFile = f;
+        document.getElementById('preview-filename').textContent = f.name;
+        const dl = document.getElementById('preview-download');
+        dl.href = f.dataUrl; dl.download = f.name;
+        const body = document.getElementById('preview-body');
+        body.innerHTML = (f.type && f.type.includes('pdf'))
+          ? `<iframe src="${f.dataUrl}" style="width:100%;height:70vh;border:1px solid #cbd5e1;border-radius:10px;background:#fff;"></iframe>`
+          : `<img src="${f.dataUrl}" alt="${esc(f.name)}" style="max-height:70vh;border-radius:10px;box-shadow:var(--shadow-md);" />`;
+        document.getElementById('preview-modal').classList.add('open');
+      };
+      window.closePreviewModal = function () { document.getElementById('preview-modal').classList.remove('open'); };
+      window.printSinglePreview = function () {
+        if (!state.previewFile) return;
+        const f = state.previewFile;
+        const body = (f.type && f.type.includes('pdf'))
+          ? '<p>Please use the Download button to print PDF documents.</p>'
+          : `<div style="text-align:center;margin:16px 0;"><img src="${f.dataUrl}" style="max-width:100%;max-height:760px;margin:0 auto;border:1px solid #cbd5e1;" /></div>`;
+        triggerPrint(getPrintHeader('Attached Document: ' + f.name) + body + getPrintFooter());
+      };
+
+      /* =======================================================================
+         9. MODULE RENDERERS (ALL 14 MODULES)
+         ======================================================================= */
+      function renderActiveModule() {
+        const mod = state.activeModule;
+        const meta = MODULES.find(m => m.id === mod) || MODULES[0];
+        document.getElementById('topbar-title').textContent = meta.label;
+        const main = document.getElementById('main-content');
+        updateBell();
+
+        if (mod === 'dashboard') return renderDashboard(main);
+        if (mod === 'reminders') return renderReminders(main);
+        if (mod === 'incoming' || mod === 'outgoing') return renderLetters(main, mod);
+        if (mod === 'assets') return renderAssets(main);
+        if (mod === 'establishment') return renderEstablishment(main);
+        if (mod === 'pensioners') return renderPensioners(main);
+        if (mod === 'payroll') return renderPayroll(main);
+        if (mod === 'budget') return renderBudget(main);
+        if (mod === 'audit') return renderAudit(main);
+        if (mod === 'schemes') return renderSchemes(main);
+        if (mod === 'shops') return renderShops(main);
+        if (mod === 'noc') return renderNOC(main);
+        if (mod === 'notifications') return renderNotifications(main);
+      }
+
+      function renderDashboard(main) {
+        const inCnt = state.records.filter(r => r.module === 'incoming').length;
+        const outCnt = state.records.filter(r => r.module === 'outgoing').length;
+        const posts = state.records.filter(r => r.module === 'est_posts');
+        const sanc = posts.reduce((s, p) => s + num(p.sanctioned), 0);
+        const fill = posts.reduce((s, p) => s + num(p.filled), 0);
+        const shops = state.records.filter(r => r.module === 'shops');
+        const totalLiab = shops.reduce((s, sh) => s + Math.max(0, computeShop(sh).liability), 0);
+        const schemes = state.records.filter(r => r.module === 'schemes');
+        const schRem = schemes.reduce((s, sc) => s + Math.max(0, computeScheme(sc).remaining), 0);
+        const pendAudit = state.records.filter(r => r.module === 'audit' && r.status !== 'Settled').length;
+        const b = computeBudget();
+        const due = getDueReminders();
+
+        main.innerHTML = `
+          ${due.length > 0 ? `
+            <div class="card mb-4" style="background:var(--red-50);border-color:#fecaca;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+              <div>
+                <div style="font-weight:800;color:var(--red-700);">&#9888; ${due.length} Overdue / Due-Today Reminder(s)</div>
+                <div style="font-size:12px;color:#991b1b;">${esc(due[0].title)} (Due: ${esc(due[0].dueDate)})</div>
+              </div>
+              <button type="button" class="btn btn-danger btn-sm" onclick="window.navigateTo('reminders')">Open Reminders</button>
+            </div>` : ''}
+
+          <div class="kpi-grid mb-4">
+            <div class="kpi-card">
+              <div class="kpi-label">Letters (In / Out)</div>
+              <div class="kpi-val">${inCnt} / ${outCnt}</div>
+              <div class="kpi-sub">Dak &amp; Dispatch Registers</div>
+            </div>
+            <div class="kpi-card blue">
+              <div class="kpi-label">Establishment Posts</div>
+              <div class="kpi-val">${sanc} / ${fill} / ${sanc - fill}</div>
+              <div class="kpi-sub">Sanctioned / Filled / Vacant</div>
+            </div>
+            <div class="kpi-card red">
+              <div class="kpi-label">Shop/Quarter Liabilities</div>
+              <div class="kpi-val">${fmtPKR(totalLiab)}</div>
+              <div class="kpi-sub">${shops.length} Registered Properties</div>
+            </div>
+            <div class="kpi-card gold">
+              <div class="kpi-label">Schemes Remaining Bal.</div>
+              <div class="kpi-val">${fmtPKR(schRem)}</div>
+              <div class="kpi-sub">${schemes.length} Active Schemes</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Budget Net Balance</div>
+              <div class="kpi-val">${fmtPKR(b.netBalance)}</div>
+              <div class="kpi-sub">Rec: ${fmtPKR(b.totalRec)}</div>
+            </div>
+            <div class="kpi-card red">
+              <div class="kpi-label">Pending Audit Paras</div>
+              <div class="kpi-val">${pendAudit}</div>
+              <div class="kpi-sub">Requires Compliance</div>
+            </div>
+          </div>
+
+          <div class="card mb-4" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;background:var(--baloch-50);border-color:var(--baloch-100);">
+            <div>
+              <div style="font-weight:800;color:var(--baloch-900);font-size:15px;">Direct Gmail Backup (${esc(state.settings.gmailEmail)})</div>
+              <div style="font-size:12px;color:var(--text-muted);">Last Backup: <b>${state.settings.lastBackupAt ? esc(state.settings.lastBackupAt) : 'Never'}</b></div>
+            </div>
+            <div class="flex gap-2 flex-wrap">
+              <button type="button" class="btn btn-primary btn-sm" onclick="window.triggerGmailBackup()">&#9993; Backup to Gmail Now</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="window.openSettingsModal()">Backup &amp; Security Settings</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="font-extrabold mb-3" style="color:var(--baloch-900);">Quick Module Shortcuts</h3>
+            <div class="flex flex-wrap gap-2">
+              ${MODULES.filter(m => m.id !== 'dashboard').map(m =>
+                `<button type="button" class="btn btn-outline btn-sm" onclick="window.navigateTo('${m.id}')">${m.icon} ${m.label}</button>`
+              ).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      function filterRows(rows) {
+        const q = state.filterText.trim().toLowerCase();
+        if (!q) return rows;
+        return rows.filter(r => JSON.stringify(r).toLowerCase().includes(q));
+      }
+
+      function renderToolbar(modKey, addLabel, extraHtml) {
+        return `
+          <div class="toolbar">
+            <div class="flex items-center gap-2 flex-wrap">
+              <input type="text" class="filter-input" value="${esc(state.filterText)}" placeholder="Search in this register..." oninput="window.setFilterText(this.value)" />
+              ${extraHtml || ''}
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <button type="button" class="btn btn-primary btn-sm" onclick="window.openRecordModal('${modKey}')">+ ${addLabel}</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="window.printCurrentView()">&#128424; Print Register</button>
+            </div>
+          </div>`;
+      }
+      window.setFilterText = function (v) { state.filterText = v; renderActiveModule(); };
+
+      function actionBtns(id) {
+        return `<div class="flex gap-1">
+          <button type="button" class="btn btn-outline btn-xs" onclick="window.printSingleRecord('${id}')" title="Print">&#128424;</button>
+          <button type="button" class="btn btn-outline btn-xs" onclick="window.editRecord('${id}')" title="Edit">&#9998;</button>
+          <button type="button" class="btn btn-danger-soft btn-xs" onclick="window.deleteRecord('${id}')" title="Delete">&#128465;</button>
+        </div>`;
+      }
+
+      function renderReminders(main) {
+        const rows = filterRows(state.records.filter(r => r.module === 'reminders'));
+        main.innerHTML = renderToolbar('reminders', 'Add Reminder') + `
+          <div class="table-wrap"><table>
+            <thead><tr><th>Task Title</th><th>Due Date</th><th>Priority</th><th>Status</th><th>Notes</th><th>Actions</th></tr></thead>
+            <tbody>${rows.length ? rows.map(r => `<tr>
+              <td class="font-bold">${esc(r.title)}</td>
+              <td>${esc(r.dueDate)}</td>
+              <td><span class="badge ${r.priority==='High'?'badge-red':r.priority==='Medium'?'badge-gold':'badge-blue'}">${esc(r.priority)}</span></td>
+              <td><span class="badge ${r.status==='Completed'?'badge-green':'badge-gold'}">${esc(r.status)}</span></td>
+              <td>${esc(r.notes || '—')}</td>
+              <td>${actionBtns(r.id)}</td>
+            </tr>`).join('') : '<tr><td colspan="6" class="text-center">No reminders found.</td></tr>'}</tbody>
+          </table></div>`;
+      }
+
+      function renderLetters(main, mod) {
+        const rows = filterRows(state.records.filter(r => r.module === mod));
+        const isIn = mod === 'incoming';
+        main.innerHTML = renderToolbar(mod, isIn ? 'Add Incoming Letter' : 'Add Outgoing Letter') + `
+          <div class="table-wrap"><table>
+            <thead><tr><th>Letter / Diary No.</th><th>Date</th><th>${isIn ? 'Received From' : 'Sent To'}</th><th>Subject</th><th>Status</th><th>Attachments</th><th>Actions</th></tr></thead>
+            <tbody>${rows.length ? rows.map(r => `<tr>
+              <td class="font-bold">${esc(r.letterNo)}</td>
+              <td>${esc(r.date)}</td>
+              <td>${esc(r.party)}</td>
+              <td>${esc(r.subject)}</td>
+              <td><span class="badge badge-green">${esc(r.status)}</span></td>
+              <td>${renderFileChips(r.files)}</td>
+              <td>${actionBtns(r.id)}</td>
+            </tr>`).join('') : '<tr><td colspan="7" class="text-center">No letters recorded.</td></tr>'}</tbody>
+          </table></div>`;
+      }
+
+      function renderAssets(main) {
+        const tab = state.subTabs.assets;
+        let rows = state.records.filter(r => r.module === 'assets');
+        if (tab !== 'all') rows = rows.filter(r => r.category === tab);
+        rows = filterRows(rows);
+        main.innerHTML = `
+          <div class="tabs">
+            ${['all', 'Immovable', 'Movable'].map(t => `<button type="button" class="tab-btn ${tab===t?'active':''}" onclick="window.setSubTab('assets','${t}')">${t==='all'?'All Assets':t}</button>`).join('')}
+          </div>` + renderToolbar('assets', 'Add Asset') + `
+          <div class="table-wrap"><table>
+            <thead><tr><th>Asset No.</th><th>Category</th><th>Name / Details</th><th>Location</th><th>Value</th><th>Condition</th><th>Docs</th><th>Actions</th></tr></thead>
+            <tbody>${rows.length ? rows.map(r => `<tr>
+              <td class="font-bold">${esc(r.assetNo)}</td>
+              <td><span class="badge ${r.category==='Immovable'?'badge-green':'badge-blue'}">${esc(r.category)}</span></td>
+              <td>${esc(r.name)}</td>
+              <td>${esc(r.location)}</td>
+              <td class="font-bold">${fmtPKR(r.value)}</td>
+              <td>${esc(r.condition)}</td>
+              <td>${renderFileChips(r.files)}</td>
+              <td>${actionBtns(r.id)}</td>
+            </tr>`).join('') : '<tr><td colspan="8" class="text-center">No assets found.</td></tr>'}</tbody>
+          </table></div>`;
+      }
+
+      function renderEstablishment(main) {
+        const tab = state.subTabs.establishment;
+        const tabsHtml = `<div class="tabs">
+          <button type="button" class="tab-btn ${tab==='posts'?'active':''}" onclick="window.setSubTab('establishment','posts')">1. Sanctioned Posts (BPS 1-20)</button>
+          <button type="button" class="tab-btn ${tab==='employees'?'active':''}" onclick="window.setSubTab('establishment','employees')">2. Employee Data Vault</button>
+          <button type="button" class="tab-btn ${tab==='charge'?'active':''}" onclick="window.setSubTab('establishment','charge')">3. Charge Assumption / Relinquish</button>
+        </div>`;
+
+        if (tab === 'posts') {
+          const rows = filterRows(state.records.filter(r => r.module === 'est_posts'));
+          const totS = rows.reduce((s, r) => s + num(r.sanctioned), 0);
+          const totF = rows.reduce((s, r) => s + num(r.filled), 0);
+          main.innerHTML = tabsHtml + renderToolbar('est_posts', 'Add Sanctioned Post') + `
+            <div class="table-wrap"><table>
+              <thead><tr><th>Post / Designation</th><th>BPS</th><th>Sanctioned</th><th>Filled</th><th>Vacant (Auto)</th><th>Actions</th></tr></thead>
+              <tbody>
+                ${rows.map(r => `<tr>
+                  <td class="font-bold">${esc(r.postName)}</td>
+                  <td><span class="badge badge-blue">BPS-${esc(r.bps)}</span></td>
+                  <td>${num(r.sanctioned)}</td>
+                  <td>${num(r.filled)}</td>
+                  <td class="font-bold" style="color:${num(r.sanctioned)-num(r.filled)>0?'var(--red-600)':'var(--baloch-700)'};">${num(r.sanctioned) - num(r.filled)}</td>
+                  <td>${actionBtns(r.id)}</td>
+                </tr>`).join('')}
+                <tr style="background:var(--baloch-50);font-weight:800;"><td colspan="2">TOTAL</td><td>${totS}</td><td>${totF}</td><td>${totS - totF}</td><td></td></tr>
+              </tbody>
+            </table></div>`;
+        } else if (tab === 'employees') {
+          const rows = filterRows(state.records.filter(r => r.module === 'est_employees'));
+          main.innerHTML = tabsHtml + renderToolbar('est_employees', 'Add Employee') + `
+            <div class="table-wrap"><table>
+              <thead><tr><th>Employee &amp; CNIC</th><th>Designation &amp; BPS</th><th>Appointment Order</th><th>Promotion Order</th><th>Upgradation</th><th>Other Docs</th><th>Actions</th></tr></thead>
+              <tbody>${rows.map(r => `<tr>
+                <td><div class="font-bold">${esc(r.empName)}</div><div style="font-size:11px;color:#64748b;">${esc(r.cnic)}</div></td>
+                <td>${esc(r.designation)} <span class="badge badge-blue">BPS-${esc(r.bps)}</span></td>
+                <td>${renderFileChips(r.appFiles)}</td>
+                <td>${renderFileChips(r.promoFiles)}</td>
+                <td>${renderFileChips(r.upgFiles)}</td>
+                <td>${renderFileChips(r.otherFiles)}</td>
+                <td>${actionBtns(r.id)}</td>
+              </tr>`).join('')}</tbody>
+            </table></div>`;
+        } else {
+          const rows = filterRows(state.records.filter(r => r.module === 'est_charge'));
+          main.innerHTML = tabsHtml + renderToolbar('est_charge', 'Add Charge Record') + `
+            <div class="table-wrap"><table>
+              <thead><tr><th>Employee</th><th>Cadre</th><th>Action</th><th>Order No. &amp; Date</th><th>Designation</th><th>Order Doc</th><th>Actions</th></tr></thead>
+              <tbody>${rows.map(r => `<tr>
+                <td class="font-bold">${esc(r.empName)}</td>
+                <td><span class="badge ${r.cadre==='Gazetted'?'badge-gold':'badge-gray'}">${esc(r.cadre)}</span></td>
+                <td><span class="badge ${r.action==='Assumption'?'badge-green':'badge-red'}">${esc(r.action)}</span></td>
+                <td>${esc(r.orderNo)}<div style="font-size:11px;color:#64748b;">${esc(r.date)}</div></td>
+                <td>${esc(r.designation)}</td>
+                <td>${renderFileChips(r.files)}</td>
+                <td>${actionBtns(r.id)}</td>
+              </tr>`).join('')}</tbody>
+            </table></div>`;
+        }
+      }
+
+      function renderPensioners(main) {
+        const rows = filterRows(state.records.filter(r => r.module === 'pensioners'));
+        main.innerHTML = renderToolbar('pensioners', 'Add Pensioner') + `
+          <div class="table-wrap"><table>
+            <thead><tr><th>Pensioner Name</th><th>PPO No.</th><th>CNIC</th><th>Retirement Date</th><th>Monthly Pension</th><th>Retirement Order</th><th>Other Docs</th><th>Actions</th></tr></thead>
+            <tbody>${rows.map(r => `<tr>
+              <td class="font-bold">${esc(r.name)}</td>
+              <td>${esc(r.ppoNo)}</td>
+              <td>${esc(r.cnic)}</td>
+              <td>${esc(r.retireDate)}</td>
+              <td class="font-bold">${fmtPKR(r.monthlyPension)}</td>
+              <td>${renderFileChips(r.retireFiles)}</td>
+              <td>${renderFileChips(r.otherFiles)}</td>
+              <td>${actionBtns(r.id)}</td>
+            </tr>`).join('')}</tbody>
+          </table></div>`;
+      }
+
+      function renderPayroll(main) {
+        const tab = state.subTabs.payroll;
+        const tabsHtml = `<div class="tabs">
+          <button type="button" class="tab-btn ${tab==='permanent'?'active':''}" onclick="window.setSubTab('payroll','permanent')">Permanent Employees</button>
+          <button type="button" class="tab-btn ${tab==='dailywager'?'active':''}" onclick="window.setSubTab('payroll','dailywager')">Daily Wagers</button>
+          <button type="button" class="tab-btn ${tab==='pensioner'?'active':''}" onclick="window.setSubTab('payroll','pensioner')">Pensioners Salary</button>
+          <button type="button" class="tab-btn ${tab==='increments'?'active':''}" onclick="window.setSubTab('payroll','increments')">Increments &amp; Budget Notif.</button>
+        </div>`;
+
+        if (tab === 'increments') {
+          const rows = filterRows(state.records.filter(r => r.module === 'pay_increments'));
+          main.innerHTML = tabsHtml + renderToolbar('pay_increments', 'Add Increment / Budget Notif.') + `
+            <div class="table-wrap"><table>
+              <thead><tr><th>Notification No.</th><th>Date</th><th>Type</th><th>Title / Subject</th><th>Document</th><th>Actions</th></tr></thead>
+              <tbody>${rows.map(r => `<tr>
+                <td class="font-bold">${esc(r.notifNo)}</td>
+                <td>${esc(r.date)}</td>
+                <td><span class="badge badge-gold">${esc(r.type)}</span></td>
+                <td>${esc(r.title)}</td>
+                <td>${renderFileChips(r.files)}</td>
+                <td>${actionBtns(r.id)}</td>
+              </tr>`).join('')}</tbody>
+            </table></div>`;
+        } else {
+          const modKey = 'pay_' + tab;
+          const rows = filterRows(state.records.filter(r => r.module === modKey));
+          let grandTotal = 0;
+          const trs = rows.map(r => {
+            const net = tab === 'dailywager'
+              ? (num(r.days) * num(r.dailyRate) - num(r.deductions))
+              : (num(r.basicPay) + num(r.allowances) - num(r.deductions));
+            grandTotal += net;
+            return `<tr>
+              <td>${esc(r.month)}</td>
+              <td class="font-bold">${esc(r.name)}</td>
+              <td>${esc(tab==='pensioner' ? r.ppoNo : (r.designation + (r.bps ? ' (BPS-' + r.bps + ')' : '')))}</td>
+              <td>${tab==='dailywager' ? (num(r.days) + ' days x ' + fmtPKR(r.dailyRate)) : fmtPKR(r.basicPay)}</td>
+              <td>${tab==='dailywager' ? '—' : fmtPKR(r.allowances)}</td>
+              <td>${fmtPKR(r.deductions)}</td>
+              <td class="font-bold" style="color:var(--baloch-800);">${fmtPKR(net)}</td>
+              <td>${actionBtns(r.id)}</td>
+            </tr>`;
+          }).join('');
+          main.innerHTML = tabsHtml + renderToolbar(modKey, 'Add Salary Entry') + `
+            <div class="table-wrap"><table>
+              <thead><tr><th>Month</th><th>Name</th><th>${tab==='pensioner'?'PPO No.':'Designation'}</th><th>${tab==='dailywager'?'Days x Rate':'Basic Pay'}</th><th>Allowances</th><th>Deductions</th><th>Net Pay (Auto)</th><th>Actions</th></tr></thead>
+              <tbody>${trs}<tr style="background:var(--baloch-50);font-weight:800;"><td colspan="6">GRAND TOTAL PAYABLE</td><td>${fmtPKR(grandTotal)}</td><td></td></tr></tbody>
+            </table></div>`;
+        }
+      }
+
+      function renderBudget(main) {
+        const tab = state.subTabs.budget;
+        const b = computeBudget();
+        const tabsHtml = `<div class="tabs">
+          <button type="button" class="tab-btn ${tab==='summary'?'active':''}" onclick="window.setSubTab('budget','summary')">Auto Reconciliation Summary</button>
+          <button type="button" class="tab-btn ${tab==='receipts'?'active':''}" onclick="window.setSubTab('budget','receipts')">Receipts Register</button>
+          <button type="button" class="tab-btn ${tab==='exp'?'active':''}" onclick="window.setSubTab('budget','exp')">Expenditure Register</button>
+        </div>`;
+
+        if (tab === 'summary') {
+          main.innerHTML = tabsHtml + `
+            <div class="kpi-grid mb-4">
+              <div class="kpi-card"><div class="kpi-label">Total Receipts</div><div class="kpi-val">${fmtPKR(b.totalRec)}</div></div>
+              <div class="kpi-card red"><div class="kpi-label">Total Expenditure</div><div class="kpi-val">${fmtPKR(b.totalExp)}</div></div>
+              <div class="kpi-card gold"><div class="kpi-label">Net Balance (Auto)</div><div class="kpi-val">${fmtPKR(b.netBalance)}</div></div>
+            </div>
+            <div class="form-grid">
+              <div class="table-wrap"><table>
+                <thead><tr><th>Receipt Head</th><th class="text-right">Total Received</th></tr></thead>
+                <tbody>${RECEIPT_HEADS.map(h => `<tr><td>${h}</td><td class="text-right font-bold">${fmtPKR(b.recByHead[h])}</td></tr>`).join('')}
+                <tr style="background:var(--baloch-50);font-weight:800;"><td>TOTAL RECEIPTS</td><td class="text-right">${fmtPKR(b.totalRec)}</td></tr></tbody>
+              </table></div>
+              <div class="table-wrap"><table>
+                <thead><tr><th>Expenditure Head</th><th class="text-right">Total Spent</th></tr></thead>
+                <tbody>${EXP_HEADS.map(h => `<tr><td>${h}</td><td class="text-right font-bold">${fmtPKR(b.expByHead[h])}</td></tr>`).join('')}
+                <tr style="background:var(--red-50);font-weight:800;"><td>TOTAL EXPENDITURE</td><td class="text-right">${fmtPKR(b.totalExp)}</td></tr></tbody>
+              </table></div>
+            </div>`;
+        } else if (tab === 'receipts') {
+          const rows = filterRows(state.records.filter(r => r.module === 'budget_receipts'));
+          main.innerHTML = tabsHtml + renderToolbar('budget_receipts', 'Add Receipt / Release') + `
+            <div class="table-wrap"><table>
+              <thead><tr><th>Date</th><th>Head</th><th>Release Order No.</th><th>Amount</th><th>Remarks</th><th>Release Photocopy</th><th>Actions</th></tr></thead>
+              <tbody>${rows.map(r => `<tr>
+                <td>${esc(r.date)}</td><td><span class="badge badge-green">${esc(r.head)}</span></td><td>${esc(r.orderNo)}</td>
+                <td class="font-bold">${fmtPKR(r.amount)}</td><td>${esc(r.remarks||'—')}</td><td>${renderFileChips(r.files)}</td><td>${actionBtns(r.id)}</td>
+              </tr>`).join('')}</tbody>
+            </table></div>`;
+        } else {
+          const rows = filterRows(state.records.filter(r => r.module === 'budget_exp'));
+          main.innerHTML = tabsHtml + renderToolbar('budget_exp', 'Add Expenditure') + `
+            <div class="table-wrap"><table>
+              <thead><tr><th>Date</th><th>Head</th><th>Voucher No.</th><th>Amount</th><th>Remarks</th><th>Actions</th></tr></thead>
+              <tbody>${rows.map(r => `<tr>
+                <td>${esc(r.date)}</td><td><span class="badge badge-red">${esc(r.head)}</span></td><td>${esc(r.voucherNo)}</td>
+                <td class="font-bold">${fmtPKR(r.amount)}</td><td>${esc(r.remarks||'—')}</td><td>${actionBtns(r.id)}</td>
+              </tr>`).join('')}</tbody>
+            </table></div>`;
+        }
+      }
+
+      function renderAudit(main) {
+        const rows = filterRows(state.records.filter(r => r.module === 'audit'));
+        main.innerHTML = renderToolbar('audit', 'Add Audit Para') + `
+          <div class="table-wrap"><table>
+            <thead><tr><th>Year</th><th>Para No.</th><th>Subject</th><th>Status</th><th>Compliance / Reply</th><th>Docs</th><th>Actions</th></tr></thead>
+            <tbody>${rows.map(r => `<tr>
+              <td>${esc(r.year)}</td><td class="font-bold">${esc(r.paraNo)}</td><td>${esc(r.subject)}</td>
+              <td><span class="badge ${r.status==='Settled'?'badge-green':'badge-red'}">${esc(r.status)}</span></td>
+              <td>${esc(r.reply||'—')}</td><td>${renderFileChips(r.files)}</td><td>${actionBtns(r.id)}</td>
+            </tr>`).join('')}</tbody>
+          </table></div>`;
+      }
+
+      function renderSchemes(main) {
+        const rows = filterRows(state.records.filter(r => r.module === 'schemes'));
+        main.innerHTML = renderToolbar('schemes', 'Add Development Scheme') + `
+          <div class="table-wrap"><table>
+            <thead><tr><th>Scheme &amp; Contractor</th><th>Approved Cost</th><th>Bills Given</th><th>Remaining Bal.</th><th>Security Retained</th><th>Total Taxes</th><th>Evidence / Docs</th><th>Ledger &amp; Actions</th></tr></thead>
+            <tbody>${rows.map(r => {
+              const t = computeScheme(r);
+              return `<tr>
+                <td><div class="font-bold">${esc(r.name)}</div><div style="font-size:11px;color:#64748b;">${esc(r.contractor)} &bull; <span class="badge badge-blue">${esc(r.status)}</span></div></td>
+                <td class="font-bold">${fmtPKR(t.cost)}</td>
+                <td class="font-bold" style="color:var(--baloch-800);">${fmtPKR(t.totalGross)}</td>
+                <td class="font-bold" style="color:var(--gold-700);">${fmtPKR(t.remaining)}</td>
+                <td>${fmtPKR(t.totalSec)} <span class="badge badge-gold">${t.secPct}%</span></td>
+                <td>${fmtPKR(t.totalTax)}</td>
+                <td>${renderFileChips([...(r.evidenceFiles||[]), ...(r.docFiles||[])])}</td>
+                <td>
+                  <div class="flex gap-1 flex-wrap">
+                    <button type="button" class="btn btn-primary btn-xs" onclick="window.openSchemeLedger('${r.id}')">Bills (${(r.bills||[]).length})</button>
+                    ${actionBtns(r.id)}
+                  </div>
+                </td>
+              </tr>`;
+            }).join('')}</tbody>
+          </table></div>`;
+      }
+
+      function renderShops(main) {
+        const tab = state.subTabs.shops;
+        let rows = state.records.filter(r => r.module === 'shops');
+        if (tab !== 'all') rows = rows.filter(r => r.propType === tab);
+        rows = filterRows(rows);
+        main.innerHTML = `
+          <div class="tabs">
+            ${['all', 'Shop', 'Quarter'].map(t => `<button type="button" class="tab-btn ${tab===t?'active':''}" onclick="window.setSubTab('shops','${t}')">${t==='all'?'All Properties':t+'s'}</button>`).join('')}
+          </div>` + renderToolbar('shops', 'Add Shop / Quarter') + `
+          <div class="table-wrap"><table>
+            <thead><tr><th>Property</th><th>Tenant &amp; Phone</th><th>Monthly Rent</th><th>Total Due</th><th>Submitted</th><th>Remaining Liability</th><th>Orders</th><th>Ledger &amp; Actions</th></tr></thead>
+            <tbody>${rows.map(r => {
+              const t = computeShop(r);
+              return `<tr>
+                <td><div class="font-bold">${esc(r.propNo)}</div><span class="badge badge-blue">${esc(r.propType)}</span></td>
+                <td><div class="font-bold">${esc(r.tenant)}</div><div style="font-size:11px;color:#64748b;">${esc(r.phone||'—')}</div></td>
+                <td>${fmtPKR(r.monthlyRent)}</td>
+                <td>${fmtPKR(t.totalDue)}</td>
+                <td class="font-bold" style="color:var(--baloch-800);">${fmtPKR(t.totalSubmitted)}</td>
+                <td>${t.liability > 0 ? `<span class="badge badge-red">${fmtPKR(t.liability)}</span>` : '<span class="badge badge-green">Clear (0)</span>'}</td>
+                <td>${renderFileChips([...(r.allotmentFiles||[]), ...(r.cancelFiles||[])])}</td>
+                <td>
+                  <div class="flex gap-1 flex-wrap">
+                    <button type="button" class="btn btn-primary btn-xs" onclick="window.openShopLedger('${r.id}')">Rent &amp; Notices</button>
+                    ${actionBtns(r.id)}
+                  </div>
+                </td>
+              </tr>`;
+            }).join('')}</tbody>
+          </table></div>`;
+      }
+
+      function renderNOC(main) {
+        const rows = filterRows(state.records.filter(r => r.module === 'noc'));
+        main.innerHTML = renderToolbar('noc', 'Issue New NOC') + `
+          <div class="table-wrap"><table>
+            <thead><tr><th>NOC No.</th><th>Date</th><th>Issued To</th><th>Purpose</th><th>Document</th><th>Actions</th></tr></thead>
+            <tbody>${rows.map(r => `<tr>
+              <td class="font-bold">${esc(r.nocNo)}</td><td>${esc(r.date)}</td><td class="font-bold">${esc(r.issuedTo)}</td>
+              <td>${esc(r.purpose)}</td><td>${renderFileChips(r.files)}</td><td>${actionBtns(r.id)}</td>
+            </tr>`).join('')}</tbody>
+          </table></div>`;
+      }
+
+      function renderNotifications(main) {
+        const rows = filterRows(state.records.filter(r => r.module === 'notifications'));
+        main.innerHTML = renderToolbar('notifications', 'Add Notification') + `
+          <div class="table-wrap"><table>
+            <thead><tr><th>Notification No.</th><th>Date</th><th>Department</th><th>Subject</th><th>PDF / Image</th><th>Actions</th></tr></thead>
+            <tbody>${rows.map(r => `<tr>
+              <td class="font-bold">${esc(r.notifNo)}</td><td>${esc(r.date)}</td><td>${esc(r.department)}</td>
+              <td>${esc(r.subject)}</td><td>${renderFileChips(r.files)}</td><td>${actionBtns(r.id)}</td>
+            </tr>`).join('')}</tbody>
+          </table></div>`;
+      }
+
+      window.setSubTab = function (group, val) { state.subTabs[group] = val; renderActiveModule(); };
+
+      /* =======================================================================
+         10. INTERACTIVE LEDGERS: SHOPS RENT/NOTICES & SCHEMES RUNNING BILLS
+         ======================================================================= */
+      window.openShopLedger = function (shopId) {
+        state.activeShopId = shopId;
+        state.shopTab = 'receipts';
+        renderShopLedgerModal();
+        document.getElementById('ledger-modal').classList.add('open');
+      };
+
+      window.setShopLedgerTab = function (t) { state.shopTab = t; renderShopLedgerModal(); };
+
+      function renderShopLedgerModal() {
+        const shop = state.records.find(r => r.id === state.activeShopId);
+        if (!shop) return;
+        const t = computeShop(shop);
+        document.getElementById('ledger-modal-title').textContent = `${shop.propType} ${shop.propNo} — ${shop.tenant}`;
+        document.getElementById('ledger-modal-sub').textContent = `Monthly Rent: ${fmtPKR(shop.monthlyRent)} | Total Due: ${fmtPKR(t.totalDue)} | Submitted: ${fmtPKR(t.totalSubmitted)} | Remaining Liability: ${t.liability > 0 ? fmtPKR(t.liability) : 'Clear'}`;
+
+        const body = document.getElementById('ledger-modal-body');
+        const tabBar = `<div class="flex justify-between items-center flex-wrap gap-2 mb-3">
+          <div class="tabs" style="margin:0;">
+            <button type="button" class="tab-btn ${state.shopTab==='receipts'?'active':''}" onclick="window.setShopLedgerTab('receipts')">Monthly Rent &amp; Bank Raseed (${(shop.receipts||[]).length})</button>
+            <button type="button" class="tab-btn ${state.shopTab==='notices'?'active':''}" onclick="window.setShopLedgerTab('notices')">Issued Notices (${(shop.notices||[]).length})</button>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="window.printSingleRecord('${shop.id}')">&#128424; Print Tenant Dossier</button>
+        </div>`;
+
+        if (state.shopTab === 'receipts') {
+          body.innerHTML = tabBar + `
+            <div class="card mb-3" style="background:var(--baloch-50);">
+              <div class="font-bold mb-2" style="font-size:12px;">+ Add Monthly Rent Entry &amp; Bank Raseed</div>
+              <div class="form-grid">
+                <div class="form-field"><label>Month (YYYY-MM)</label><input id="lr-month" type="month" value="${new Date().toISOString().slice(0,7)}" /></div>
+                <div class="form-field"><label>Rent Due (PKR)</label><input id="lr-due" type="number" value="${num(shop.monthlyRent)}" /></div>
+                <div class="form-field"><label>Amount Submitted (PKR)</label><input id="lr-sub" type="number" value="${num(shop.monthlyRent)}" /></div>
+                <div class="form-field"><label>Bank Challan / Raseed No.</label><input id="lr-ch" type="text" placeholder="NBP-CH-..." /></div>
+                <div class="form-field"><label>Bank Raseed Photo / PDF</label><input id="lr-file" type="file" multiple accept="image/*,application/pdf" /></div>
+                <div class="form-field" style="justify-content:flex-end;"><button type="button" class="btn btn-primary" onclick="window.addShopReceipt()">Save Rent Entry</button></div>
+              </div>
+            </div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Month</th><th>Due</th><th>Submitted</th><th>Balance</th><th>Challan No.</th><th>Bank Raseed</th><th>Del</th></tr></thead>
+              <tbody>${(shop.receipts||[]).map((rc, i) => `<tr>
+                <td class="font-bold">${esc(rc.month)}</td><td>${fmtPKR(rc.due)}</td><td class="font-bold" style="color:var(--baloch-800);">${fmtPKR(rc.submitted)}</td>
+                <td>${num(rc.due)-num(rc.submitted) > 0 ? `<span class="badge badge-red">${fmtPKR(num(rc.due)-num(rc.submitted))}</span>` : '<span class="badge badge-green">Clear</span>'}</td>
+                <td>${esc(rc.challanNo||'—')}</td><td>${renderFileChips(rc.files)}</td>
+                <td><button type="button" class="btn btn-danger-soft btn-xs" onclick="window.delShopSub('receipts',${i})">&#10005;</button></td>
+              </tr>`).join('')}</tbody>
+            </table></div>`;
+        } else {
+          body.innerHTML = tabBar + `
+            <div class="card mb-3" style="background:var(--red-50);">
+              <div class="font-bold mb-2" style="font-size:12px;">+ Add Notice Issuing Record</div>
+              <div class="form-grid">
+                <div class="form-field"><label>Notice No.</label><input id="ln-no" type="text" placeholder="DCG/NTC-2026/..." /></div>
+                <div class="form-field"><label>Issue Date</label><input id="ln-date" type="date" value="${new Date().toISOString().slice(0,10)}" /></div>
+                <div class="form-field full"><label>Reason / Subject</label><input id="ln-reason" type="text" placeholder="Rent Default / Eviction Warning" /></div>
+                <div class="form-field"><label>Notice Photo / PDF</label><input id="ln-file" type="file" multiple accept="image/*,application/pdf" /></div>
+                <div class="form-field" style="justify-content:flex-end;"><button type="button" class="btn btn-danger" onclick="window.addShopNotice()">Save Notice</button></div>
+              </div>
+            </div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Notice No.</th><th>Date</th><th>Reason</th><th>Notice Photo/Doc</th><th>Del</th></tr></thead>
+              <tbody>${(shop.notices||[]).map((nt, i) => `<tr>
+                <td class="font-bold">${esc(nt.noticeNo)}</td><td>${esc(nt.date)}</td><td>${esc(nt.reason)}</td>
+                <td>${renderFileChips(nt.files)}</td>
+                <td><button type="button" class="btn btn-danger-soft btn-xs" onclick="window.delShopSub('notices',${i})">&#10005;</button></td>
+              </tr>`).join('')}</tbody>
+            </table></div>`;
+        }
+      }
+
+      async function readUploadedFiles(inputEl) {
+        const list = [];
+        if (!inputEl || !inputEl.files) return list;
+        for (const file of Array.from(inputEl.files)) {
+          const dataUrl = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); });
+          const id = 'f-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+          state.files[id] = { id, name: file.name, type: file.type, dataUrl };
+          list.push({ id, name: file.name, type: file.type });
+        }
+        return list;
+      }
+
+      window.addShopReceipt = async function () {
+        const shop = state.records.find(r => r.id === state.activeShopId);
+        if (!shop) return;
+        const files = await readUploadedFiles(document.getElementById('lr-file'));
+        shop.receipts = shop.receipts || [];
+        shop.receipts.push({
+          id: 'rr-' + Date.now(),
+          month: document.getElementById('lr-month').value || new Date().toISOString().slice(0, 7),
+          due: num(document.getElementById('lr-due').value),
+          submitted: num(document.getElementById('lr-sub').value),
+          challanNo: document.getElementById('lr-ch').value.trim(),
+          date: new Date().toISOString().slice(0, 10),
+          files
+        });
+        saveAllState();
+        renderShopLedgerModal();
+        renderActiveModule();
+        showToast('Monthly rent entry saved');
+      };
+
+      window.addShopNotice = async function () {
+        const shop = state.records.find(r => r.id === state.activeShopId);
+        if (!shop) return;
+        const files = await readUploadedFiles(document.getElementById('ln-file'));
+        shop.notices = shop.notices || [];
+        shop.notices.push({
+          id: 'nt-' + Date.now(),
+          noticeNo: document.getElementById('ln-no').value.trim() || 'NTC-' + Date.now().toString().slice(-4),
+          date: document.getElementById('ln-date').value,
+          reason: document.getElementById('ln-reason').value.trim() || 'Notice Issued',
+          files
+        });
+        saveAllState();
+        renderShopLedgerModal();
+        renderActiveModule();
+        showToast('Notice record saved');
+      };
+
+      window.delShopSub = function (arrKey, idx) {
+        const shop = state.records.find(r => r.id === state.activeShopId);
+        if (!shop || !shop[arrKey]) return;
+        shop[arrKey].splice(idx, 1);
+        saveAllState();
+        renderShopLedgerModal();
+        renderActiveModule();
+      };
+
+      window.openSchemeLedger = function (schemeId) {
+        state.activeSchemeId = schemeId;
+        renderSchemeLedgerModal();
+        document.getElementById('ledger-modal').classList.add('open');
+      };
+
+      function renderSchemeLedgerModal() {
+        const sch = state.records.find(r => r.id === state.activeSchemeId);
+        if (!sch) return;
+        const t = computeScheme(sch);
+        document.getElementById('ledger-modal-title').textContent = `Running Bills & Security Ledger — ${sch.name}`;
+        document.getElementById('ledger-modal-sub').textContent = `Approved: ${fmtPKR(t.cost)} | Bills Given: ${fmtPKR(t.totalGross)} | Remaining: ${fmtPKR(t.remaining)} | Security: ${fmtPKR(t.totalSec)} (${t.secPct}%)`;
+
+        document.getElementById('ledger-modal-body').innerHTML = `
+          <div class="flex justify-end mb-3">
+            <button type="button" class="btn btn-outline btn-sm" onclick="window.printSingleRecord('${sch.id}')">&#128424; Print Scheme Financial Statement</button>
+          </div>
+          <div class="card mb-3" style="background:var(--baloch-50);">
+            <div class="font-bold mb-2" style="font-size:12px;">+ Add Running / Final Bill (Auto-Calculates Security &amp; Net Pay)</div>
+            <div class="form-grid">
+              <div class="form-field"><label>Bill No. (e.g. 1st Running Bill)</label><input id="sb-no" type="text" placeholder="1st Running Bill" /></div>
+              <div class="form-field"><label>Bill Date</label><input id="sb-date" type="date" value="${new Date().toISOString().slice(0,10)}" /></div>
+              <div class="form-field"><label>Gross Bill Amount (PKR)</label><input id="sb-gross" type="number" value="0" /></div>
+              <div class="form-field"><label>Security Deduction (%)</label><input id="sb-secpct" type="number" value="10" /></div>
+              <div class="form-field"><label>Income Tax (PKR)</label><input id="sb-it" type="number" value="0" /></div>
+              <div class="form-field"><label>BST (PKR)</label><input id="sb-bst" type="number" value="0" /></div>
+              <div class="form-field"><label>GST (PKR)</label><input id="sb-gst" type="number" value="0" /></div>
+              <div class="form-field"><label>Tax Challan / Bill Photo / PDF</label><input id="sb-file" type="file" multiple accept="image/*,application/pdf" /></div>
+              <div class="form-field full"><button type="button" class="btn btn-primary" onclick="window.addSchemeBill()">Save Running Bill</button></div>
+            </div>
+          </div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Bill No. &amp; Date</th><th>Gross Bill</th><th>Security (%)</th><th>IT / BST / GST</th><th>Net Paid (Auto)</th><th>Docs</th><th>Del</th></tr></thead>
+            <tbody>${(sch.bills||[]).map((b, i) => `<tr>
+              <td><div class="font-bold">${esc(b.billNo)}</div><div style="font-size:11px;color:#64748b;">${esc(b.date)}</div></td>
+              <td class="font-bold">${fmtPKR(b.gross)}</td>
+              <td>${fmtPKR(b.secDed)} (${b.secPct}%)</td>
+              <td style="font-size:11px;">IT: ${fmtPKR(b.incomeTax)}<br/>BST: ${fmtPKR(b.bst)}<br/>GST: ${fmtPKR(b.gst)}</td>
+              <td class="font-bold" style="color:var(--baloch-800);">${fmtPKR(b.netPaid)}</td>
+              <td>${renderFileChips(b.files)}</td>
+              <td><button type="button" class="btn btn-danger-soft btn-xs" onclick="window.delSchemeBill(${i})">&#10005;</button></td>
+            </tr>`).join('')}</tbody>
+          </table></div>`;
+      }
+
+      window.addSchemeBill = async function () {
+        const sch = state.records.find(r => r.id === state.activeSchemeId);
+        if (!sch) return;
+        const gross = num(document.getElementById('sb-gross').value);
+        const secPct = num(document.getElementById('sb-secpct').value);
+        const secDed = Math.round((gross * secPct) / 100);
+        const incomeTax = num(document.getElementById('sb-it').value);
+        const bst = num(document.getElementById('sb-bst').value);
+        const gst = num(document.getElementById('sb-gst').value);
+        const netPaid = gross - secDed - incomeTax - bst - gst;
+        const files = await readUploadedFiles(document.getElementById('sb-file'));
+        sch.bills = sch.bills || [];
+        sch.bills.push({
+          id: 'bl-' + Date.now(),
+          billNo: document.getElementById('sb-no').value.trim() || 'Running Bill #' + (sch.bills.length + 1),
+          date: document.getElementById('sb-date').value,
+          gross, secPct, secDed, incomeTax, bst, gst, netPaid, files
+        });
+        saveAllState();
+        renderSchemeLedgerModal();
+        renderActiveModule();
+        showToast('Running bill saved');
+      };
+
+      window.delSchemeBill = function (idx) {
+        const sch = state.records.find(r => r.id === state.activeSchemeId);
+        if (!sch || !sch.bills) return;
+        sch.bills.splice(idx, 1);
+        saveAllState();
+        renderSchemeLedgerModal();
+        renderActiveModule();
+      };
+
+      window.closeLedgerModal = function () { document.getElementById('ledger-modal').classList.remove('open'); };
+
+      /* =======================================================================
+         11. DYNAMIC FORM SCHEMAS & ADD / EDIT / DELETE
+         ======================================================================= */
+      const SCHEMAS = {
+        reminders: { title: 'Reminder / Task Alert', fields: [
+          { n: 'title', l: 'Task Title', r: 1, full: 1 }, { n: 'dueDate', l: 'Due Date', t: 'date', r: 1 },
+          { n: 'priority', l: 'Priority', t: 'select', o: ['High', 'Medium', 'Low'] },
+          { n: 'status', l: 'Status', t: 'select', o: ['Pending', 'Completed'] }, { n: 'notes', l: 'Notes', full: 1 }
+        ]},
+        incoming: { title: 'Incoming Letter (Dak)', fields: [
+          { n: 'letterNo', l: 'Diary / Letter No.', r: 1 }, { n: 'date', l: 'Date', t: 'date', r: 1 },
+          { n: 'party', l: 'Received From', r: 1 }, { n: 'status', l: 'Status', t: 'select', o: ['Pending', 'In Progress', 'Completed'] },
+          { n: 'subject', l: 'Subject', r: 1, full: 1 }, { n: 'files', l: 'Upload Letter Photo / PDF', t: 'file', full: 1 }
+        ]},
+        outgoing: { title: 'Outgoing Letter (Dispatch)', fields: [
+          { n: 'letterNo', l: 'Dispatch / Letter No.', r: 1 }, { n: 'date', l: 'Date', t: 'date', r: 1 },
+          { n: 'party', l: 'Sent To', r: 1 }, { n: 'status', l: 'Status', t: 'select', o: ['Dispatched', 'Draft'] },
+          { n: 'subject', l: 'Subject', r: 1, full: 1 }, { n: 'files', l: 'Upload Letter Photo / PDF', t: 'file', full: 1 }
+        ]},
+        assets: { title: 'Movable / Immovable Asset', fields: [
+          { n: 'category', l: 'Category', t: 'select', o: ['Immovable', 'Movable'] }, { n: 'assetNo', l: 'Asset ID / Reg No.', r: 1 },
+          { n: 'name', l: 'Asset Name / Details', r: 1, full: 1 }, { n: 'location', l: 'Location' },
+          { n: 'value', l: 'Estimated Value (PKR)', t: 'number' }, { n: 'condition', l: 'Condition', t: 'select', o: ['Good', 'Fair', 'Needs Repair'] },
+          { n: 'files', l: 'Upload Asset Photo / Document', t: 'file', full: 1 }
+        ]},
+        est_posts: { title: 'Sanctioned Post (BPS 1-20)', fields: [
+          { n: 'postName', l: 'Post / Designation', r: 1 }, { n: 'bps', l: 'BPS (1-20)', t: 'number', r: 1 },
+          { n: 'sanctioned', l: 'Sanctioned Posts', t: 'number', r: 1 }, { n: 'filled', l: 'Filled Posts', t: 'number', r: 1 }
+        ]},
+        est_employees: { title: 'Employee Data Vault', fields: [
+          { n: 'empName', l: 'Employee Name', r: 1 }, { n: 'fatherName', l: 'Father Name' },
+          { n: 'cnic', l: 'CNIC' }, { n: 'designation', l: 'Designation', r: 1 },
+          { n: 'bps', l: 'BPS', t: 'number' }, { n: 'joinDate', l: 'Joining Date', t: 'date' },
+          { n: 'appFiles', l: 'Appointment Order (Photo/PDF)', t: 'file', full: 1 },
+          { n: 'promoFiles', l: 'Promotion Order (Photo/PDF)', t: 'file', full: 1 },
+          { n: 'upgFiles', l: 'Upgradation Order (Photo/PDF)', t: 'file', full: 1 },
+          { n: 'otherFiles', l: 'Other Documents (Photo/PDF)', t: 'file', full: 1 }
+        ]},
+        est_charge: { title: 'Charge Assumption / Relinquish', fields: [
+          { n: 'empName', l: 'Employee Name', r: 1 }, { n: 'cadre', l: 'Type', t: 'select', o: ['Gazetted', 'Non-Gazetted'] },
+          { n: 'action', l: 'Action', t: 'select', o: ['Assumption', 'Relinquish'] }, { n: 'orderNo', l: 'Order No.', r: 1 },
+          { n: 'date', l: 'Date', t: 'date', r: 1 }, { n: 'designation', l: 'Designation / Post' },
+          { n: 'files', l: 'Order Document (Photo/PDF)', t: 'file', full: 1 }
+        ]},
+        pensioners: { title: 'Pensioner Record', fields: [
+          { n: 'name', l: 'Pensioner Name', r: 1 }, { n: 'ppoNo', l: 'PPO No.', r: 1 },
+          { n: 'cnic', l: 'CNIC' }, { n: 'retireDate', l: 'Retirement Date', t: 'date' },
+          { n: 'monthlyPension', l: 'Monthly Pension (PKR)', t: 'number' },
+          { n: 'retireFiles', l: 'Retirement Order (Photo/PDF)', t: 'file', full: 1 },
+          { n: 'otherFiles', l: 'Other Documents (Photo/PDF)', t: 'file', full: 1 }
+        ]},
+        pay_permanent: { title: 'Permanent Employee Salary', fields: [
+          { n: 'month', l: 'Month', t: 'month', r: 1 }, { n: 'name', l: 'Employee Name', r: 1 },
+          { n: 'designation', l: 'Designation' }, { n: 'bps', l: 'BPS', t: 'number' },
+          { n: 'basicPay', l: 'Basic Pay', t: 'number' }, { n: 'allowances', l: 'Allowances', t: 'number' },
+          { n: 'deductions', l: 'Deductions', t: 'number' }
+        ]},
+        pay_dailywager: { title: 'Daily Wager Salary', fields: [
+          { n: 'month', l: 'Month', t: 'month', r: 1 }, { n: 'name', l: 'Worker Name', r: 1 },
+          { n: 'designation', l: 'Trade / Role' }, { n: 'days', l: 'Days Worked', t: 'number' },
+          { n: 'dailyRate', l: 'Daily Rate (PKR)', t: 'number' }, { n: 'deductions', l: 'Deductions', t: 'number' }
+        ]},
+        pay_pensioner: { title: 'Pensioner Monthly Payment', fields: [
+          { n: 'month', l: 'Month', t: 'month', r: 1 }, { n: 'name', l: 'Pensioner Name', r: 1 },
+          { n: 'ppoNo', l: 'PPO No.' }, { n: 'basicPay', l: 'Basic Pension', t: 'number' },
+          { n: 'allowances', l: 'Increases / Medical', t: 'number' }, { n: 'deductions', l: 'Deductions', t: 'number' }
+        ]},
+        pay_increments: { title: 'Salary Increment / Annual Budget Notification', fields: [
+          { n: 'notifNo', l: 'Notification No.', r: 1 }, { n: 'date', l: 'Date', t: 'date', r: 1 },
+          { n: 'type', l: 'Type', t: 'select', o: ['Salary Increment', 'Annual Budget Notification'] },
+          { n: 'title', l: 'Title / Subject', r: 1, full: 1 }, { n: 'files', l: 'Upload Notification (Photo/PDF)', t: 'file', full: 1 }
+        ]},
+        budget_receipts: { title: 'Budget Receipt / Grant Release', fields: [
+          { n: 'date', l: 'Date', t: 'date', r: 1 }, { n: 'head', l: 'Receipt Head', t: 'select', o: RECEIPT_HEADS },
+          { n: 'orderNo', l: 'Release Order / Challan No.', r: 1 }, { n: 'amount', l: 'Amount (PKR)', t: 'number', r: 1 },
+          { n: 'remarks', l: 'Remarks', full: 1 }, { n: 'files', l: 'Upload Release Photocopy (Photo/PDF)', t: 'file', full: 1 }
+        ]},
+        budget_exp: { title: 'Budget Expenditure', fields: [
+          { n: 'date', l: 'Date', t: 'date', r: 1 }, { n: 'head', l: 'Expenditure Head', t: 'select', o: EXP_HEADS },
+          { n: 'voucherNo', l: 'Voucher / Bill No.', r: 1 }, { n: 'amount', l: 'Amount (PKR)', t: 'number', r: 1 },
+          { n: 'remarks', l: 'Remarks', full: 1 }
+        ]},
+        audit: { title: 'Audit Para Record', fields: [
+          { n: 'year', l: 'Audit Year', r: 1 }, { n: 'paraNo', l: 'Para No.', r: 1 },
+          { n: 'status', l: 'Status', t: 'select', o: ['Pending', 'Settled'] },
+          { n: 'subject', l: 'Subject', r: 1, full: 1 }, { n: 'reply', l: 'Compliance / Reply', full: 1 },
+          { n: 'files', l: 'Upload Audit Document (Photo/PDF)', t: 'file', full: 1 }
+        ]},
+        schemes: { title: 'Development Scheme', fields: [
+          { n: 'name', l: 'Scheme Name', r: 1, full: 1 }, { n: 'approvedCost', l: 'Approved Cost (PKR)', t: 'number', r: 1 },
+          { n: 'contractor', l: 'Contractor Name', r: 1 }, { n: 'status', l: 'Status', t: 'select', o: ['Ongoing', 'Completed', 'Tender Stage'] },
+          { n: 'evidenceFiles', l: 'Site Evidence Photos (JPG/PNG)', t: 'file', full: 1 },
+          { n: 'docFiles', l: 'PC-I / BOQ / All Documents (PDF/Photo)', t: 'file', full: 1 }
+        ]},
+        shops: { title: 'Shop / Quarter Property', fields: [
+          { n: 'propType', l: 'Property Type', t: 'select', o: ['Shop', 'Quarter'] }, { n: 'propNo', l: 'Shop / Quarter No.', r: 1 },
+          { n: 'tenant', l: 'Tenant / Allottee Name', r: 1 }, { n: 'phone', l: 'Phone / CNIC' },
+          { n: 'monthlyRent', l: 'Monthly Rent (PKR)', t: 'number', r: 1 }, { n: 'openingArrears', l: 'Opening Arrears (PKR)', t: 'number' },
+          { n: 'allotmentFiles', l: 'Allotment Order (Photo/PDF)', t: 'file', full: 1 },
+          { n: 'cancelFiles', l: 'Cancellation Order (Photo/PDF)', t: 'file', full: 1 }
+        ]},
+        noc: { title: 'NOC Register', fields: [
+          { n: 'nocNo', l: 'NOC No.', r: 1 }, { n: 'date', l: 'Issue Date', t: 'date', r: 1 },
+          { n: 'issuedTo', l: 'Issued To', r: 1, full: 1 }, { n: 'purpose', l: 'Purpose / Details', r: 1, full: 1 },
+          { n: 'files', l: 'Upload NOC Document (Photo/PDF)', t: 'file', full: 1 }
+        ]},
+        notifications: { title: 'Government Notification', fields: [
+          { n: 'notifNo', l: 'Notification No.', r: 1 }, { n: 'date', l: 'Date', t: 'date', r: 1 },
+          { n: 'department', l: 'Department', r: 1, full: 1 }, { n: 'subject', l: 'Subject', r: 1, full: 1 },
+          { n: 'files', l: 'Upload PDF / Image', t: 'file', full: 1 }
+        ]}
+      };
+
+      window.openRecordModal = function (modKey, existing) {
+        const schema = SCHEMAS[modKey];
+        if (!schema) return;
+        state.editing = existing ? { ...existing } : { module: modKey };
+        state.tempFiles = {};
+        document.getElementById('record-modal-title').textContent = (existing ? 'Edit ' : 'Add ') + schema.title;
+        document.getElementById('record-modal-foot').classList.remove('hidden');
+
+        document.getElementById('record-form-fields').innerHTML = schema.fields.map(f => {
+          const val = state.editing[f.n] !== undefined ? state.editing[f.n] : (f.t === 'date' ? new Date().toISOString().slice(0,10) : f.t === 'month' ? new Date().toISOString().slice(0,7) : '');
+          const cls = f.full ? 'form-field full' : 'form-field';
+          if (f.t === 'file') {
+            state.tempFiles[f.n] = [...(state.editing[f.n] || [])];
+            return `<div class="${cls}">
+              <label>${f.l}</label>
+              <label class="file-drop">Click to Upload Images / PDFs<input type="file" multiple accept="image/*,application/pdf" class="hidden" onchange="window.handleTempUpload(event,'${f.n}')" /></label>
+              <div id="temp-files-${f.n}" class="flex flex-wrap gap-1 mt-1"></div>
+            </div>`;
+          }
+          if (f.t === 'select') {
+            return `<div class="${cls}"><label>${f.l}</label><select name="${f.n}">${f.o.map(o => `<option value="${esc(o)}" ${val===o?'selected':''}>${esc(o)}</option>`).join('')}</select></div>`;
+          }
+          return `<div class="${cls}"><label>${f.l}${f.r?' *':''}</label><input type="${f.t||'text'}" name="${f.n}" value="${esc(val)}" ${f.r?'required':''} /></div>`;
+        }).join('');
+
+        Object.keys(state.tempFiles).forEach(renderTempChips);
+        document.getElementById('record-modal').classList.add('open');
+      };
+
+      window.handleTempUpload = async function (e, fieldName) {
+        const added = await readUploadedFiles(e.target);
+        state.tempFiles[fieldName] = [...(state.tempFiles[fieldName] || []), ...added];
+        renderTempChips(fieldName);
+        showToast(added.length + ' file(s) attached');
+      };
+
+      function renderTempChips(fieldName) {
+        const el = document.getElementById('temp-files-' + fieldName);
+        if (!el) return;
+        el.innerHTML = (state.tempFiles[fieldName] || []).map((f, i) =>
+          `<span class="file-chip">${esc(f.name.slice(0,18))} <button type="button" onclick="window.removeTempFile('${fieldName}',${i})" style="color:var(--red-600);font-weight:800;">&times;</button></span>`
+        ).join('');
+      }
+      window.removeTempFile = function (fn, idx) { state.tempFiles[fn].splice(idx, 1); renderTempChips(fn); };
+      window.closeRecordModal = function () { document.getElementById('record-modal').classList.remove('open'); };
+
+      window.saveRecordForm = function () {
+        if (!state.editing || state.editing.module === '__settings__') return;
+        const form = document.getElementById('record-form');
+        const fd = new FormData(form);
+        const rec = { ...state.editing, id: state.editing.id || (state.editing.module + '-' + Date.now()) };
+        for (const [k, v] of fd.entries()) rec[k] = v;
+        Object.keys(state.tempFiles).forEach(k => { rec[k] = state.tempFiles[k]; });
+        if (rec.module === 'shops') { rec.receipts = rec.receipts || []; rec.notices = rec.notices || []; }
+        if (rec.module === 'schemes') { rec.bills = rec.bills || []; }
+
+        const idx = state.records.findIndex(r => r.id === rec.id);
+        if (idx >= 0) state.records[idx] = rec; else state.records.unshift(rec);
+        saveAllState();
+        window.closeRecordModal();
+        renderSidebar();
+        renderActiveModule();
+        showToast('Record saved successfully');
+      };
+
+      window.editRecord = function (id) {
+        const rec = state.records.find(r => r.id === id);
+        if (rec) window.openRecordModal(rec.module, rec);
+      };
+
+      window.deleteRecord = function (id) {
+        showConfirm('Delete Record', 'Are you sure you want to permanently delete this record?', () => {
+          state.records = state.records.filter(r => r.id !== id);
+          saveAllState();
+          renderSidebar();
+          renderActiveModule();
+          showToast('Record deleted', 'info');
+        });
+      };
+
+      function showConfirm(title, msg, onOk) {
+        document.getElementById('confirm-title').textContent = title;
+        document.getElementById('confirm-message').textContent = msg;
+        const btn = document.getElementById('confirm-ok-btn');
+        btn.onclick = () => { window.closeConfirm(); onOk(); };
+        document.getElementById('confirm-modal').classList.add('open');
+      }
+      window.closeConfirm = function () { document.getElementById('confirm-modal').classList.remove('open'); };
+
+      /* =======================================================================
+         12. SETTINGS, SECURITY, DIRECT GMAIL BACKUP & JSON RESTORE
+         ======================================================================= */
+      const APPS_SCRIPT = `function doPost(e) {
+  var p = JSON.parse(e.postData.contents);
+  var d = new Date().toISOString().slice(0,10);
+  var blob = Utilities.newBlob(JSON.stringify(p.backup, null, 2), "application/json", "DCG_Backup_" + d + ".json");
+  MailApp.sendEmail({ to: p.email || "hamidhassan203@gmail.com", subject: "District Council Gwadar Backup (" + d + ")", body: p.summary || "Backup attached.", attachments: [blob] });
+  return ContentService.createTextOutput(JSON.stringify({status:"ok"})).setMimeType(ContentService.MimeType.JSON);
+}`;
+
+      window.openSettingsModal = function () {
+        window.toggleSidebar(false);
+        state.editing = { module: '__settings__' };
+        document.getElementById('record-modal-title').textContent = 'Settings — Security, Gmail Backup & Logo';
+        document.getElementById('record-modal-foot').classList.add('hidden');
+        document.getElementById('record-form-fields').innerHTML = `
+          <div class="form-field full card" style="background:var(--gold-100);border-color:#fde68a;">
+            <div class="font-extrabold mb-2">Direct Gmail Backup (${esc(state.settings.gmailEmail)})</div>
+            <div class="form-grid">
+              <div class="form-field"><label>Target Gmail Address</label><input id="set-gmail" type="email" value="${esc(state.settings.gmailEmail)}" /></div>
+              <div class="form-field"><label>Optional Apps Script Web App URL</label><input id="set-webhook" type="url" value="${esc(state.settings.webhookUrl||'')}" placeholder="https://script.google.com/macros/s/.../exec" /></div>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-3">
+              <button type="button" class="btn btn-primary btn-sm" onclick="window.saveGmailSettings()">Save Gmail Settings</button>
+              <button type="button" class="btn btn-gold btn-sm" onclick="window.triggerGmailBackup()">Backup to Gmail Now</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="window.exportJSON()">Export JSON</button>
+              <label class="btn btn-outline btn-sm" style="cursor:pointer;">Restore JSON<input type="file" accept=".json" class="hidden" onchange="window.importJSON(event)" /></label>
+            </div>
+            <details class="mt-3" style="background:#fff;padding:8px;border-radius:10px;font-size:12px;">
+              <summary style="cursor:pointer;font-weight:700;">Google Apps Script Code (for Automatic Background Email)</summary>
+              <textarea id="apps-script-box" readonly rows="5" style="width:100%;margin-top:6px;font-family:monospace;font-size:11px;padding:6px;">${esc(APPS_SCRIPT)}</textarea>
+              <button type="button" class="btn btn-outline btn-xs mt-1" onclick="window.copyAppsScript()">Copy Script</button>
+            </details>
+          </div>
+
+          <div class="form-field full card">
+            <div class="font-extrabold mb-2">Security Password &amp; Auto-Lock</div>
+            <div class="form-grid">
+              <div class="form-field"><label>Username</label><input id="set-user" type="text" value="${esc(state.settings.username)}" /></div>
+              <div class="form-field"><label>Auto-Lock Timer</label><select id="set-autolock">
+                <option value="0" ${num(state.settings.autoLockMinutes)===0?'selected':''}>Off</option>
+                <option value="5" ${num(state.settings.autoLockMinutes)===5?'selected':''}>5 Minutes</option>
+                <option value="15" ${num(state.settings.autoLockMinutes)===15?'selected':''}>15 Minutes</option>
+                <option value="30" ${num(state.settings.autoLockMinutes)===30?'selected':''}>30 Minutes</option>
+              </select></div>
+              <div class="form-field"><label>New Password (leave blank to keep)</label><input id="set-pass" type="text" placeholder="Enter new password" /></div>
+              <div class="form-field" style="justify-content:flex-end;"><button type="button" class="btn btn-primary" onclick="window.saveSecuritySettings()">Update Security</button></div>
+            </div>
+          </div>
+
+          <div class="form-field full card">
+            <div class="font-extrabold mb-2">Government of Balochistan Logo</div>
+            <div class="flex items-center gap-3 flex-wrap">
+              <div style="width:56px;height:56px;border:1px solid var(--border);border-radius:12px;padding:4px;">${getLogoHTML()}</div>
+              <label class="btn btn-primary btn-sm" style="cursor:pointer;">Upload Custom Logo<input type="file" accept="image/*" class="hidden" onchange="window.uploadLogo(event)" /></label>
+              <button type="button" class="btn btn-outline btn-sm" onclick="window.resetLogo()">Reset Default SVG</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('record-modal').classList.add('open');
+      };
+
+      window.saveGmailSettings = function () {
+        state.settings.gmailEmail = document.getElementById('set-gmail').value.trim() || 'hamidhassan203@gmail.com';
+        state.settings.webhookUrl = document.getElementById('set-webhook').value.trim();
+        saveAllState();
+        showToast('Gmail backup settings saved');
+      };
+
+      window.saveSecuritySettings = function () {
+        const u = document.getElementById('set-user').value.trim();
+        const p = document.getElementById('set-pass').value.trim();
+        if (u) state.settings.username = u;
+        if (p) state.settings.password = p;
+        state.settings.autoLockMinutes = num(document.getElementById('set-autolock').value);
+        saveAllState();
+        resetAutoLock();
+        window.closeRecordModal();
+        showToast('Security settings updated');
+      };
+
+      window.copyAppsScript = function () {
+        const box = document.getElementById('apps-script-box');
+        if (!box) return;
+        box.select();
+        try { document.execCommand('copy'); showToast('Apps Script copied'); } catch (e) {}
+      };
+
+      window.uploadLogo = function (e) {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = () => { state.settings.customLogo = r.result; saveAllState(); renderLogos(); window.closeRecordModal(); showToast('Custom logo updated'); };
+        r.readAsDataURL(f);
+      };
+
+      window.resetLogo = function () {
+        state.settings.customLogo = null; saveAllState(); renderLogos(); window.closeRecordModal(); showToast('Default logo restored');
+      };
+
+      window.exportJSON = function () {
+        const d = new Date().toISOString().slice(0, 10);
+        const payload = { exportedAt: new Date().toISOString(), office: 'District Council Gwadar', records: state.records, files: state.files };
+        const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = `DCG_Gwadar_Backup_${d}.json`; a.click();
+        URL.revokeObjectURL(url);
+        showToast('Backup JSON downloaded');
+      };
+
+      window.importJSON = function (e) {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try {
+            const data = JSON.parse(r.result);
+            if (!Array.isArray(data.records)) throw new Error('Invalid backup file');
+            state.records = data.records;
+            state.files = data.files || {};
+            saveAllState();
+            window.closeRecordModal();
+            renderSidebar();
+            renderActiveModule();
+            showToast('Backup restored successfully');
+          } catch (err) { showToast('Restore failed: ' + err.message, 'error'); }
+        };
+        r.readAsText(f);
+      };
+
+      window.triggerGmailBackup = function () {
+        const email = state.settings.gmailEmail || 'hamidhassan203@gmail.com';
+        const d = new Date().toISOString().slice(0, 10);
+        const summary = `District Council Gwadar Backup (${d})\nTotal Records: ${state.records.length}`;
+        const payload = { exportedAt: new Date().toISOString(), office: 'District Council Gwadar', records: state.records, files: state.files };
+
+        state.settings.lastBackupAt = new Date().toLocaleString();
+        saveAllState();
+
+        if (state.settings.webhookUrl) {
+          fetch(state.settings.webhookUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, summary, backup: payload }) })
+            .then(() => showToast('Backup sent directly to ' + email))
+            .catch(() => showToast('Webhook failed, downloading JSON instead', 'error'));
+        }
+        window.exportJSON();
+        const su = encodeURIComponent(`District Council Gwadar — Official Backup (${d})`);
+        const body = encodeURIComponent(`Assalam-o-Alaikum,\n\nAttached is the official Digital Office Management System backup (DCG_Gwadar_Backup_${d}.json).\n\n${summary}`);
+        window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${su}&body=${body}`, '_blank');
+      };
+
+      /* =======================================================================
+         13. OFFICIAL GOVERNMENT PRINT ENGINE
+         ======================================================================= */
+      function getPrintHeader(title) {
+        return `
+          <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #064e3b;padding-bottom:10px;margin-bottom:14px;">
+            <div style="width:60px;height:60px;">${getLogoHTML()}</div>
+            <div style="text-align:center;flex:1;padding:0 10px;">
+              <div style="font-size:11px;font-weight:800;color:#064e3b;letter-spacing:1px;">GOVERNMENT OF BALOCHISTAN</div>
+              <div style="font-size:15px;font-weight:900;">OFFICE OF THE DISTRICT COUNCIL GWADAR</div>
+              <div style="font-size:12px;font-weight:700;color:#046c4e;margin-top:2px;">${esc(title)}</div>
+            </div>
+            <div style="font-size:10px;text-align:right;"><b>Date:</b><br/>${new Date().toLocaleDateString()}</div>
+          </div>`;
+      }
+
+      function getPrintFooter() {
+        return `
+          <div class="print-avoid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px;padding-top:16px;text-align:center;font-size:11px;">
+            <div><div style="border-top:1px solid #000;padding-top:4px;margin-top:28px;font-weight:800;">Prepared By</div><div>Dealing Assistant</div></div>
+            <div><div style="border-top:1px solid #000;padding-top:4px;margin-top:28px;font-weight:800;">Checked By</div><div>Accounts / Branch Officer</div></div>
+            <div><div style="border-top:1px solid #000;padding-top:4px;margin-top:28px;font-weight:800;">Chief Officer</div><div>District Council Gwadar</div></div>
+          </div>`;
+      }
+
+      function triggerPrint(html) {
+        document.getElementById('print-area').innerHTML = html;
+        setTimeout(() => window.print(), 120);
+      }
+
+      window.printCurrentView = function () {
+        const meta = MODULES.find(m => m.id === state.activeModule) || MODULES[0];
+        const tables = document.querySelectorAll('#main-content table');
+        let html = '';
+        if (tables.length) {
+          tables.forEach(t => {
+            const c = t.cloneNode(true);
+            c.querySelectorAll('tr').forEach(tr => { if (tr.children.length > 2 && state.activeModule !== 'budget') tr.lastElementChild.remove(); });
+            html += c.outerHTML;
+          });
+        } else {
+          const b = computeBudget();
+          html = `<table><thead><tr><th>Summary Metric</th><th>Value</th></tr></thead><tbody>
+            <tr><td>Total Records</td><td>${state.records.length}</td></tr>
+            <tr><td>Total Budget Receipts</td><td>${fmtPKR(b.totalRec)}</td></tr>
+            <tr><td>Total Budget Expenditure</td><td>${fmtPKR(b.totalExp)}</td></tr>
+            <tr><td>Net Balance</td><td>${fmtPKR(b.netBalance)}</td></tr>
+          </tbody></table>`;
+        }
+        triggerPrint(getPrintHeader(meta.label) + html + getPrintFooter());
+      };
+
+      window.printSingleRecord = function (id) {
+        const rec = state.records.find(r => r.id === id);
+        if (!rec) return;
+        const schema = SCHEMAS[rec.module];
+        const title = (schema ? schema.title : rec.module) + ' — Official Dossier';
+        let rows = (schema ? schema.fields.filter(f => f.t !== 'file') : []).map(f =>
+          `<tr><th style="width:32%;">${esc(f.l)}</th><td>${esc(rec[f.n] ?? '—')}</td></tr>`
+        ).join('');
+        let extra = '';
+
+        if (rec.module === 'shops') {
+          const t = computeShop(rec);
+          extra += `<h4>Rent &amp; Liability Statement</h4><table><thead><tr><th>Opening Arrears</th><th>Total Due</th><th>Total Submitted</th><th>Remaining Liability</th></tr></thead>
+            <tbody><tr><td>${fmtPKR(t.opening)}</td><td>${fmtPKR(t.totalDue)}</td><td>${fmtPKR(t.totalSubmitted)}</td><td><b>${t.liability>0?fmtPKR(t.liability):'Clear'}</b></td></tr></tbody></table>`;
+          if ((rec.receipts || []).length) {
+            extra += `<table><thead><tr><th>Month</th><th>Due</th><th>Submitted</th><th>Challan No.</th></tr></thead><tbody>${rec.receipts.map(rc => `<tr><td>${esc(rc.month)}</td><td>${fmtPKR(rc.due)}</td><td>${fmtPKR(rc.submitted)}</td><td>${esc(rc.challanNo)}</td></tr>`).join('')}</tbody></table>`;
+          }
+        }
+        if (rec.module === 'schemes') {
+          const t = computeScheme(rec);
+          extra += `<h4>Scheme Financial &amp; Security Statement</h4><table><thead><tr><th>Approved Cost</th><th>Bills Given</th><th>Remaining</th><th>Security Retained</th><th>Total Taxes</th></tr></thead>
+            <tbody><tr><td>${fmtPKR(t.cost)}</td><td>${fmtPKR(t.totalGross)}</td><td><b>${fmtPKR(t.remaining)}</b></td><td>${fmtPKR(t.totalSec)} (${t.secPct}%)</td><td>${fmtPKR(t.totalTax)}</td></tr></tbody></table>`;
+          if ((rec.bills || []).length) {
+            extra += `<table><thead><tr><th>Bill No.</th><th>Gross</th><th>Security</th><th>Taxes</th><th>Net Paid</th></tr></thead><tbody>${rec.bills.map(b => `<tr><td>${esc(b.billNo)}</td><td>${fmtPKR(b.gross)}</td><td>${fmtPKR(b.secDed)} (${b.secPct}%)</td><td>${fmtPKR(num(b.incomeTax)+num(b.bst)+num(b.gst))}</td><td><b>${fmtPKR(b.netPaid)}</b></td></tr>`).join('')}</tbody></table>`;
+          }
+        }
+
+        // Embed attached images
+        const allFileRefs = [
+          ...(rec.files||[]), ...(rec.evidenceFiles||[]), ...(rec.docFiles||[]), ...(rec.appFiles||[]),
+          ...(rec.promoFiles||[]), ...(rec.upgFiles||[]), ...(rec.otherFiles||[]), ...(rec.retireFiles||[]),
+          ...(rec.allotmentFiles||[]), ...(rec.cancelFiles||[])
+        ];
+        let imgs = '';
+        allFileRefs.forEach(ref => {
+          const f = state.files[ref.id];
+          if (f && f.type && f.type.startsWith('image/')) {
+            imgs += `<div class="print-avoid" style="margin-top:12px;"><div style="font-size:11px;font-weight:700;">Attachment: ${esc(f.name)}</div><img src="${f.dataUrl}" style="max-height:300px;border:1px solid #cbd5e1;margin-top:4px;" /></div>`;
+          }
+        });
+        triggerPrint(getPrintHeader(title) + `<table><tbody>${rows}</tbody></table>` + extra + imgs + getPrintFooter());
+      };
+
+      /* =======================================================================
+         14. IMMEDIATE SYNCHRONOUS BOOT (NO ASYNC BLOCKING)
+         ======================================================================= */
+      function boot() {
+        try {
+          const savedSettings = safeRead('settings', null);
+          if (savedSettings && typeof savedSettings === 'object') {
+            state.settings = { ...state.settings, ...savedSettings };
+          }
+          const savedRecords = safeRead('records', null);
+          if (Array.isArray(savedRecords) && savedRecords.length > 0) {
+            state.records = savedRecords;
+          } else {
+            state.records = getStarterRecords();
+            safeWrite('records', state.records);
+          }
+          const savedFiles = safeRead('files', null);
+          if (savedFiles && typeof savedFiles === 'object') {
+            state.files = savedFiles;
+          }
+        } catch (e) {
+          state.records = getStarterRecords();
+        }
+
+        const dateEl = document.getElementById('topbar-date');
+        if (dateEl) dateEl.textContent = new Date().toLocaleDateString('en-PK', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
+        const eyeEl = document.getElementById('pass-eye-icon');
+        if (eyeEl) eyeEl.innerHTML = EYE_OPEN_SVG;
+        const userEl = document.getElementById('login-username');
+        if (userEl) userEl.value = state.settings.username || 'admin';
+
+        renderLogos();
+        ['click', 'keydown', 'touchstart'].forEach(ev => window.addEventListener(ev, resetAutoLock, { passive: true }));
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+  </script>
+</body>
+</html>
